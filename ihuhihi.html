@@ -1,0 +1,2573 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="通过示例学习Python 2.7">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/zh-python2.7-mars-2012/ihuhihi.html">
+      
+      
+        <link rel="prev" href="nhuang-python-iehii.html">
+      
+      
+        <link rel="next" href="ingongiani---huieiiuan.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. 基础知识 - 通过示例学习Python 2.7</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "通过示例学习Python 2.7";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-header__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            通过示例学习Python 2.7
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. 基础知识
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-nav__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    通过示例学习Python 2.7
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欢迎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ianan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 前言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nhuang-python-iehii.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 安装 Python 解释器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 基础知识
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ihuhihi.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. 一个 Python 程序的示例
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. 类型转换
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. 变量的作用域
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. 列表、元组和字典
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4. 列表、元组和字典">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#341" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.1. 一维列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#342" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.2. 字典
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#343" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.3. 元组
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#344" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.4. 多维列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#345" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.5. 字符串与列表之间的关联
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. 正则表达式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. 函数参数传递模式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. 文本文件
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---huieiiuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 应用练习 – [税费计算]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="eiuuiiang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 异常
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enengiaouuiuieoueianheng.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 分层架构与基于接口的编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---huieiiuan-aiongenengiaou-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 应用练习 – [税费计算] 采用分层架构 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hiong-mysql-huuuuaniiong.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 使用 MySQL 数据库管理系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mysql-iani-huieiiuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. MySQL 练习 [税费计算]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-anguoanhu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Python 网络函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-honge-web-uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Python 中的 Web 服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-huieiiuan-u-web-uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 练习 [税费计算] 与 Web 服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hui-xml-enang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 处理 XML 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-huieiiuan-u-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 练习 [税费计算] 与 XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading382422423505"></a></p>
+<h1 id="3">3. <span style="color: #365f91">基础知识</span></h1>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000BB000001360E270CD9.png" width="131" height="217" style="display:inline-block; margin:4px;width:3.461cm;height:5.736cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BB000001360E270CD9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p><a id="refheading382442423505"></a></p>
+<h2 id="31-python">3.1. <span style="color: #4f81bd">一个 Python 程序的示例</span></h2>
+<p>下面是一个演示 Python 基本功能的程序。</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">该程序（bases_01）</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#__codelineno-0-93">93</a></span>
+<span class="normal"><a href="#__codelineno-0-94">94</a></span>
+<span class="normal"><a href="#__codelineno-0-95">95</a></span>
+<span class="normal"><a href="#__codelineno-0-96">96</a></span>
+<span class="normal"><a href="#__codelineno-0-97">97</a></span>
+<span class="normal"><a href="#__codelineno-0-98">98</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1"># ----------------------------------</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">affiche</span><span class="p">(</span><span class="n">chaine</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="c1">#    chain poster</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="nb">print</span> <span class="s2">&quot;chaine=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">chaine</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="c1"># ----------------------------------</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">afficheType</span><span class="p">(</span><span class="n">variable</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>    <span class="c1">#    displays variable type</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>    <span class="nb">print</span> <span class="s2">&quot;type[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">variable</span><span class="p">,</span><span class="nb">type</span><span class="p">(</span><span class="n">variable</span><span class="p">))</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="c1"># ----------------------------------</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">f1</span><span class="p">(</span><span class="n">param</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>    <span class="c1">#    add 10 to param</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>    <span class="k">return</span> <span class="n">param</span><span class="o">+</span><span class="mi">10</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="c1"># ----------------------------------</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="k">def</span><span class="w"> </span><span class="nf">f2</span><span class="p">():</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a>    <span class="c1">#  returns 3 values</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a>    <span class="k">return</span> <span class="p">(</span><span class="s2">&quot;un&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">);</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="c1">#    -------------------------------- main program ------------------------------------</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="c1">#  this is a comment</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="c1">#    variable used without being declared</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="n">nom</span><span class="o">=</span><span class="s2">&quot;dupont&quot;</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29"></a>
+<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="c1">#    a screen display</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="nb">print</span> <span class="s2">&quot;nom=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nom</span><span class="p">)</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32"></a>
+<a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="c1">#  a list with elements of different types</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="n">liste</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;un&quot;</span><span class="p">,</span><span class="s2">&quot;deux&quot;</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35"></a>
+<a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="c1">#  its number of elements</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37"></a><span class="n">n</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">liste</span><span class="p">)</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38"></a>
+<a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="c1">#    a loop</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41"></a>  <span class="nb">print</span> <span class="s2">&quot;liste[</span><span class="si">%d</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42"></a>
+<a id="__codelineno-0-43" name="__codelineno-0-43"></a><span class="c1">#  initialize 2 variables with a tuple</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="p">(</span><span class="n">chaine1</span><span class="p">,</span><span class="n">chaine2</span><span class="p">)</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;chaine1&quot;</span><span class="p">,</span><span class="s2">&quot;chaine2&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45"></a>
+<a id="__codelineno-0-46" name="__codelineno-0-46"></a><span class="c1">#  concatenation of the 2 strings</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="n">chaine3</span><span class="o">=</span><span class="n">chaine1</span><span class="o">+</span><span class="n">chaine2</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48"></a>
+<a id="__codelineno-0-49" name="__codelineno-0-49"></a><span class="c1">#    result display</span>
+<a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="nb">print</span> <span class="s2">&quot;[</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">chaine1</span><span class="p">,</span><span class="n">chaine2</span><span class="p">,</span><span class="n">chaine3</span><span class="p">)</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51"></a>
+<a id="__codelineno-0-52" name="__codelineno-0-52"></a><span class="c1">#  use function</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="n">affiche</span><span class="p">(</span><span class="n">chaine1</span><span class="p">)</span>
+<a id="__codelineno-0-54" name="__codelineno-0-54"></a>
+<a id="__codelineno-0-55" name="__codelineno-0-55"></a><span class="c1">#  the type of a variable can be known</span>
+<a id="__codelineno-0-56" name="__codelineno-0-56"></a><span class="n">afficheType</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="n">afficheType</span><span class="p">(</span><span class="n">chaine1</span><span class="p">)</span>
+<a id="__codelineno-0-58" name="__codelineno-0-58"></a><span class="n">afficheType</span><span class="p">(</span><span class="n">liste</span><span class="p">)</span>
+<a id="__codelineno-0-59" name="__codelineno-0-59"></a>
+<a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="c1">#  the type of a variable can change at runtime</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="n">n</span><span class="o">=</span><span class="s2">&quot;a change&quot;</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62"></a><span class="n">afficheType</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63"></a>
+<a id="__codelineno-0-64" name="__codelineno-0-64"></a><span class="c1">#    a function can return a result</span>
+<a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="n">res1</span><span class="o">=</span><span class="n">f1</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="nb">print</span> <span class="s2">&quot;res1=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">res1</span><span class="p">)</span>
+<a id="__codelineno-0-67" name="__codelineno-0-67"></a>
+<a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="c1">#  a function can return a list of values</span>
+<a id="__codelineno-0-69" name="__codelineno-0-69"></a><span class="p">(</span><span class="n">res1</span><span class="p">,</span><span class="n">res2</span><span class="p">,</span><span class="n">res3</span><span class="p">)</span><span class="o">=</span><span class="n">f2</span><span class="p">()</span>
+<a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="nb">print</span> <span class="s2">&quot;(res1,res2,res3)=[</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">res1</span><span class="p">,</span><span class="n">res2</span><span class="p">,</span><span class="n">res3</span><span class="p">)</span>
+<a id="__codelineno-0-71" name="__codelineno-0-71"></a>
+<a id="__codelineno-0-72" name="__codelineno-0-72"></a><span class="c1">#  we could have retrieved these values in a</span>
+<a id="__codelineno-0-73" name="__codelineno-0-73"></a><span class="n">liste</span><span class="o">=</span><span class="n">f2</span><span class="p">()</span>
+<a id="__codelineno-0-74" name="__codelineno-0-74"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">liste</span><span class="p">)):</span>
+<a id="__codelineno-0-75" name="__codelineno-0-75"></a>    <span class="nb">print</span> <span class="s2">&quot;liste[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76"></a>
+<a id="__codelineno-0-77" name="__codelineno-0-77"></a><span class="c1">#    testing</span>
+<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">liste</span><span class="p">)):</span>
+<a id="__codelineno-0-79" name="__codelineno-0-79"></a>    <span class="c1">#    displays only channels</span>
+<a id="__codelineno-0-80" name="__codelineno-0-80"></a>    <span class="k">if</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">==</span><span class="s2">&quot;str&quot;</span><span class="p">):</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81"></a>        <span class="nb">print</span> <span class="s2">&quot;liste[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-0-82" name="__codelineno-0-82"></a>
+<a id="__codelineno-0-83" name="__codelineno-0-83"></a><span class="c1">#    other tests</span>
+<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">liste</span><span class="p">)):</span>
+<a id="__codelineno-0-85" name="__codelineno-0-85"></a>    <span class="c1">#    displays only integers &gt;10</span>
+<a id="__codelineno-0-86" name="__codelineno-0-86"></a>    <span class="k">if</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">==</span><span class="s2">&quot;int&quot;</span> <span class="ow">and</span> <span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">10</span><span class="p">):</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87"></a>        <span class="nb">print</span> <span class="s2">&quot;liste[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88"></a>
+<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="c1">#    a while loop</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="n">liste</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91"></a><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="n">somme</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="k">while</span><span class="p">(</span><span class="n">i</span><span class="o">&lt;</span><span class="nb">len</span><span class="p">(</span><span class="n">liste</span><span class="p">)</span> <span class="ow">and</span> <span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-0-94" name="__codelineno-0-94"></a>    <span class="nb">print</span> <span class="s2">&quot;liste[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-0-95" name="__codelineno-0-95"></a>    <span class="n">somme</span><span class="o">+=</span><span class="n">liste</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="c1">#   sum=sum+t[i]</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96"></a>    <span class="n">i</span><span class="o">+=</span><span class="mi">1</span> <span class="c1">#   i=i+1</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97"></a><span class="nb">print</span> <span class="s2">&quot;somme=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">somme</span><span class="p">)</span>
+<a id="__codelineno-0-98" name="__codelineno-0-98"></a><span class="c1">#    end of program</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 1 行：用于声明脚本编码类型的特殊注释，此处为 UTF-8。这取决于所使用的文本编辑器。此处使用 Notepad++：</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E2000000E7CF458DBC.png" width="158" height="162" style="display:inline-block; margin:4px;width:4.189cm;height:4.283cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E2000000E7CF458DBC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<ul>
+<li>第 4 行：关键字 <strong>def</strong> 用于定义函数；</li>
+<li>第 5-6 行：函数体。它向右缩进一个制表符。这种缩进与 <em><code>def</code></em> 语句中的冒号 <strong>(:</strong>) 共同界定了函数体。这适用于所有带有主体的语句：<em><code>if</code>、<code>else</code>、<code>while</code>、<code>for</code>、<code>try</code>、<code>except</code>；</em></li>
+<li>第 12 行：Python 在内部管理变量类型。你可以使用 <code>*type(variable)*</code> 函数确定变量的类型，该函数返回类型为 <em>&#x27;type&#x27;</em> 的变量。表达式 <em>&#x27;%s&#x27; % (type(variable))</em> 是一个字符串，表示该变量的类型；</li>
+<li>第 25 行：主程序。它位于脚本中所有函数定义之后。其内容不缩进；</li>
+<li>第 28 行：在 Python 中，无需声明变量。Python 区分大小写。变量 <em><code>Nom</code></em> 与变量 <em><code>nom*</code> 是不同的。字符串可以用双引号 &quot; 或单引号 &#x27; 括起来。因此，你可以写 &#x27;dupont&#x27; 或 &quot;</em>dupont*&quot;；</li>
+<li>第 31 行：表达式 <em>&quot;xxxx%syyyy%szzzz&quot; % (</em><strong><em>100</em></strong><em>,</em> <strong><em>200</em></strong><em>)</em> 生成字符串 <em>&quot;xxxx100yyy200szzzz&quot;</em>，其中每个 <strong>%s</strong> 已被元组中的元素替换。<strong>%s</strong> 是字符串格式化指定符。还有其他格式；</li>
+<li>第 34 行：<strong>元组</strong> (1,2,3)（注意圆括号）与<strong>列表</strong> [1,2,3]（注意方括号）之间存在区别。元组是不可变的，而列表是可变的。在两种情况下，第 i 个元素都用 [i] 表示；</li>
+<li>第 40 行：<em>range(n)</em> 表示元组 (0,1,2,...,n-1)；</li>
+<li>第 74 行：<em>len(var)</em> 表示集合 <em>var</em>（元组、列表、字典等）中的元素个数；</li>
+<li>第 86 行：其他布尔运算符包括 <em>or</em> 和 <em>not</em>。</li>
+</ul>
+<p>屏幕输出如下：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>nom=dupont
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>liste[0]=un
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>liste[1]=deux
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>liste[2]=3
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>liste[3]=4
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>[chaine1,chaine2,chaine1chaine2]
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>chaine=chaine1
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a>type[4]=&lt;type &#39;int&#39;&gt;
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>type[chaine1]=&lt;type &#39;str&#39;&gt;
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a>type[[&#39;un&#39;, &#39;deux&#39;, 3, 4]]=&lt;type &#39;list&#39;&gt;
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a>type[a change]=&lt;type &#39;str&#39;&gt;
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a>res1=14
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a>(res1,res2,res3)=[un,0,100]
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a>liste[0]=un
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a>liste[1]=0
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a>liste[2]=100
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a>liste[0]=8
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a>liste[1]=5
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a>somme=13
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading37512891295936"></a></p>
+<h2 id="32">3.2. <span style="color: #4f81bd">类型转换</span></h2>
+<p>这里我们重点介绍涉及 <strong>str</strong>（字符串）、<strong>int</strong>（整数）、<strong>float</strong>（浮点数）和 <strong>bool</strong>（布尔值）类型的数据的类型转换。</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_01b)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span>
+<span class="normal"><a href="#__codelineno-2-24">24</a></span>
+<span class="normal"><a href="#__codelineno-2-25">25</a></span>
+<span class="normal"><a href="#__codelineno-2-26">26</a></span>
+<span class="normal"><a href="#__codelineno-2-27">27</a></span>
+<span class="normal"><a href="#__codelineno-2-28">28</a></span>
+<span class="normal"><a href="#__codelineno-2-29">29</a></span>
+<span class="normal"><a href="#__codelineno-2-30">30</a></span>
+<span class="normal"><a href="#__codelineno-2-31">31</a></span>
+<span class="normal"><a href="#__codelineno-2-32">32</a></span>
+<span class="normal"><a href="#__codelineno-2-33">33</a></span>
+<span class="normal"><a href="#__codelineno-2-34">34</a></span>
+<span class="normal"><a href="#__codelineno-2-35">35</a></span>
+<span class="normal"><a href="#__codelineno-2-36">36</a></span>
+<span class="normal"><a href="#__codelineno-2-37">37</a></span>
+<span class="normal"><a href="#__codelineno-2-38">38</a></span>
+<span class="normal"><a href="#__codelineno-2-39">39</a></span>
+<span class="normal"><a href="#__codelineno-2-40">40</a></span>
+<span class="normal"><a href="#__codelineno-2-41">41</a></span>
+<span class="normal"><a href="#__codelineno-2-42">42</a></span>
+<span class="normal"><a href="#__codelineno-2-43">43</a></span>
+<span class="normal"><a href="#__codelineno-2-44">44</a></span>
+<span class="normal"><a href="#__codelineno-2-45">45</a></span>
+<span class="normal"><a href="#__codelineno-2-46">46</a></span>
+<span class="normal"><a href="#__codelineno-2-47">47</a></span>
+<span class="normal"><a href="#__codelineno-2-48">48</a></span>
+<span class="normal"><a href="#__codelineno-2-49">49</a></span>
+<span class="normal"><a href="#__codelineno-2-50">50</a></span>
+<span class="normal"><a href="#__codelineno-2-51">51</a></span>
+<span class="normal"><a href="#__codelineno-2-52">52</a></span>
+<span class="normal"><a href="#__codelineno-2-53">53</a></span>
+<span class="normal"><a href="#__codelineno-2-54">54</a></span>
+<span class="normal"><a href="#__codelineno-2-55">55</a></span>
+<span class="normal"><a href="#__codelineno-2-56">56</a></span>
+<span class="normal"><a href="#__codelineno-2-57">57</a></span>
+<span class="normal"><a href="#__codelineno-2-58">58</a></span>
+<span class="normal"><a href="#__codelineno-2-59">59</a></span>
+<span class="normal"><a href="#__codelineno-2-60">60</a></span>
+<span class="normal"><a href="#__codelineno-2-61">61</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="c1">#   type changes</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="c1">#   int --&gt; str, float, bool</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="n">x</span><span class="o">=</span><span class="mi">4</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="n">x</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="c1">#   bool --&gt; int, float, str</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="n">x</span><span class="o">=</span><span class="kc">True</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="n">x</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21"></a><span class="n">x</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24"></a><span class="c1">#   str --&gt; int, float, bool</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25"></a><span class="n">x</span><span class="o">=</span><span class="s2">&quot;4&quot;</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27"></a><span class="n">x</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="s2">&quot;4&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29"></a><span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;4&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="s2">&quot;4&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34"></a><span class="c1">#   float --&gt; str, int, bool</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35"></a><span class="n">x</span><span class="o">=</span><span class="mf">4.32</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37"></a><span class="n">x</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="mf">4.32</span><span class="p">)</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39"></a><span class="n">x</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="mf">4.32</span><span class="p">)</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="mf">4.32</span><span class="p">)</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43"></a>
+<a id="__codelineno-2-44" name="__codelineno-2-44"></a><span class="c1">#  type change error handling</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46"></a>    <span class="n">x</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="s2">&quot;abc&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47"></a>    <span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48"></a><span class="k">except</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-2-49" name="__codelineno-2-49"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50"></a>
+<a id="__codelineno-2-51" name="__codelineno-2-51"></a><span class="c1">#   various Boolean cases</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="s2">&quot;abc&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-53" name="__codelineno-2-53"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-56" name="__codelineno-2-56"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-2-57" name="__codelineno-2-57"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-58" name="__codelineno-2-58"></a><span class="n">x</span><span class="o">=</span><span class="kc">None</span>
+<a id="__codelineno-2-59" name="__codelineno-2-59"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-60" name="__codelineno-2-60"></a><span class="n">x</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-2-61" name="__codelineno-2-61"></a><span class="nb">print</span> <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>许多类型转换都是可行的。有些可能会失败，例如第 45–49 行中试图将字符串 &#x27;abc&#x27; 转换为整数的操作。我们使用 <em>try/except</em> 代码块来处理该错误。该代码块的一般形式如下：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">try</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    actions</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">except</span> Exception, Message:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    actions</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">finally</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    actions</span></span>
+</code></pre></div>
+
+<p>如果 <strong><code>try</code> 代码块中的</strong>任何操作抛出异常（即发生错误），控制流将立即转移到 <code>**except</code><strong> 子句。如果 </strong><code>try</code> 代码块中的<strong>操作未抛出异常，则忽略 </strong><code>except</code><em><em> 子句。 </em>except</em> 语句的 <em>Exception</em> 和 <em>Message</em> 属性是可选的。当存在时，<em>Exception</em> 指定了 <em>except</em> 语句捕获的异常类型，而 <em>Message</em> 包含与该异常相关的错误消息。如果你想在同一个 <em>try 块内</em>处理不同类型的异常，可以使用多个 <em>except</em> 语句。</p>
+<p><em>finally</em> 语句是可选的。如果存在，<strong>无论是否发生异常，</strong><em>finally 代码块</em>中的操作<strong>都会</strong>被<strong>执行</strong>。</p>
+<p>我们稍后将再次讨论异常。</p>
+<p>第 52 至 61 行展示了将 <em>str</em>、<em>int</em>、<em>float</em> 和 <em>NoneType</em> 类型的数据转换为 boolean 类型的各种尝试。这种转换总是可行的。规则如下：</p>
+<ul>
+<li><strong>bool(int i)</strong> 在 i 为 0 时返回 False，在其他所有情况下<em>返回 True</em>；</li>
+<li>若 f 为 0.0，则 <strong>bool(float f)</strong> 为 <em>False</em>，其他情况下均为 <em>True</em>；</li>
+<li>若字符串长度为 0，则 <strong>bool(str string)</strong> 为 <em>False</em>，其他情况下均为 <em>True</em>；</li>
+<li><strong>bool(None)</strong> 为 False。<strong>None</strong> 是一个特殊值，表示变量存在但没有值。</li>
+</ul>
+<p>屏幕输出如下：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>4 &lt;type &#39;int&#39;&gt;
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>4 &lt;type &#39;str&#39;&gt;
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>4.0 &lt;type &#39;float&#39;&gt;
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>True &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>True &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>1 &lt;type &#39;int&#39;&gt;
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>1.0 &lt;type &#39;float&#39;&gt;
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>True &lt;type &#39;str&#39;&gt;
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>4 &lt;type &#39;str&#39;&gt;
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>4 &lt;type &#39;int&#39;&gt;
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>4.0 &lt;type &#39;float&#39;&gt;
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a>True &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a>4.32 &lt;type &#39;float&#39;&gt;
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a>4.32 &lt;type &#39;str&#39;&gt;
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a>4 &lt;type &#39;int&#39;&gt;
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a>True &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a>invalid literal for int() with base 10: &#39;abc&#39;
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a>True &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a>False &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a>False &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a>None &lt;type &#39;NoneType&#39;&gt;
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a>False &lt;type &#39;bool&#39;&gt;
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a>False &lt;type &#39;bool&#39;&gt;
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382462423505"></a></p>
+<h2 id="33">3.3. <span style="color: #4f81bd">变量的作用域</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_02)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span>
+<span class="normal"><a href="#__codelineno-4-24">24</a></span>
+<span class="normal"><a href="#__codelineno-4-25">25</a></span>
+<span class="normal"><a href="#__codelineno-4-26">26</a></span>
+<span class="normal"><a href="#__codelineno-4-27">27</a></span>
+<span class="normal"><a href="#__codelineno-4-28">28</a></span>
+<span class="normal"><a href="#__codelineno-4-29">29</a></span>
+<span class="normal"><a href="#__codelineno-4-30">30</a></span>
+<span class="normal"><a href="#__codelineno-4-31">31</a></span>
+<span class="normal"><a href="#__codelineno-4-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="c1">#    variable scope</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">f1</span><span class="p">():</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>    <span class="c1">#  we use the global variable i</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>    <span class="k">global</span> <span class="n">i</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>    <span class="n">i</span><span class="o">+=</span><span class="mi">1</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>    <span class="n">j</span><span class="o">=</span><span class="mi">10</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>    <span class="nb">print</span> <span class="s2">&quot;f1[i,j]=[</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">f2</span><span class="p">():</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>    <span class="c1">#  we use the global variable i</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a>    <span class="k">global</span> <span class="n">i</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a>    <span class="n">i</span><span class="o">+=</span><span class="mi">1</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a>    <span class="n">j</span><span class="o">=</span><span class="mi">20</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a>    <span class="nb">print</span> <span class="s2">&quot;f2[i,j]=[</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">f3</span><span class="p">():</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a>    <span class="c1">#  we use a local variable i</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a>    <span class="n">i</span><span class="o">=</span><span class="mi">1</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a>    <span class="n">j</span><span class="o">=</span><span class="mi">30</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a>    <span class="nb">print</span> <span class="s2">&quot;f3[i,j]=[</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a>
+<a id="__codelineno-4-24" name="__codelineno-4-24"></a><span class="c1">#    tests</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25"></a><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26"></a><span class="n">j</span><span class="o">=</span><span class="mi">0</span> <span class="c1">#  these two variables are known only to a function f</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27"></a>    <span class="c1">#  only if it explicitly declares with the global instruction</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28"></a>    <span class="c1">#  she wants to use them</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29"></a><span class="n">f1</span><span class="p">()</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30"></a><span class="n">f2</span><span class="p">()</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31"></a><span class="n">f3</span><span class="p">()</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="nb">print</span> <span class="s2">&quot;test[i,j]=[</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>结果</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>f1[i,j]=[1,10]
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>f2[i,j]=[2,20]
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>f3[i,j]=[1,30]
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>test[i,j]=[2,0]
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>该脚本演示了变量 <code>i</code> 的用法，该变量在函数 <code>f1</code> 和 <code>f2</code> 中被声明为全局变量。在此情况下，主程序与函数 <code>f1</code> 和 <code>f2</code> 共享同一个变量 <code>i</code>。
+<a id="refheading382482423505"></a></li>
+</ul>
+<h2 id="34">3.4. <span style="color: #4f81bd">列表、元组和字典</span></h2>
+<p><a id="refheading382502423505"></a></p>
+<h3 id="341">3.4.1. <span style="color: #4f81bd">一维列表</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_03)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="c1">#   1-dimensional lists</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="c1">#   initialization</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="n">list1</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="c1">#   routes - 1</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="nb">print</span> <span class="s2">&quot;list1 a </span><span class="si">%s</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">))</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">)):</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>    <span class="nb">print</span> <span class="s2">&quot;list1[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">list1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="n">list1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">=</span><span class="mi">10</span><span class="p">;</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="c1">#   routes - 2</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="nb">print</span> <span class="s2">&quot;list1 a </span><span class="si">%s</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">))</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">list1</span><span class="p">:</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>    <span class="nb">print</span> <span class="n">element</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="c1">#   addition of two elements</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="n">list1</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">):]</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">11</span><span class="p">]</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="c1">#   deletion of last two items</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="n">list1</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">)</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">=</span><span class="p">[]</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a>
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="c1">#  addition at the beginning of a tuple list</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a><span class="n">list1</span><span class="p">[:</span><span class="mi">0</span><span class="p">]</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">]</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a>
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a><span class="c1">#   mid-list insertion of two elements</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a><span class="n">list1</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="mi">101</span><span class="p">]</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a>
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a><span class="c1">#  deletion of two items in the middle of a list</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="n">list1</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="o">=</span><span class="p">[]</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>数组表示法 array[<strong>i:j</strong>] 表示数组中从<strong>第 i 个</strong>元素到第 <strong>j-1</strong> 个元素；</li>
+<li>表示法 [<strong>i:</strong>] 表示数组中的<strong>第 i</strong> 个元素<strong>及其后的</strong>所有元素；</li>
+<li>表示法 [<strong>:i</strong>] 表示列表中从 <strong>0</strong> 到 <strong>i-1</strong> 的元素；</li>
+<li>第 20 行：<em>print (%s) % (list1)</em> 会显示字符串：&quot;<em>[ list1[0], list1[2], ..., list1[n-1]]</em>&quot;。</li>
+</ul>
+<p>结果</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>list1 a 6 elements
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>list1[0]=0
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>list1[1]=1
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>list1[2]=2
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>list1[3]=3
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a>list1[4]=4
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>list1[5]=5
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>list1 a 6 elements
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a>0
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>10
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a>2
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a>3
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a>4
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a>5
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a>[0, 10, 2, 3, 4, 5, 10, 11]
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a>[0, 10, 2, 3, 4, 5]
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a>[-10, -11, -12, 0, 10, 2, 3, 4, 5]
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a>[-10, -11, -12, 100, 101, 0, 10, 2, 3, 4, 5]
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a>[-10, -11, -12, 101, 0, 10, 2, 3, 4, 5]
+</code></pre></div></td></tr></table></div>
+<p>利用某些列表方法，上述代码可以写成另一种形式（bases_03b）：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span>
+<span class="normal"><a href="#__codelineno-8-21">21</a></span>
+<span class="normal"><a href="#__codelineno-8-22">22</a></span>
+<span class="normal"><a href="#__codelineno-8-23">23</a></span>
+<span class="normal"><a href="#__codelineno-8-24">24</a></span>
+<span class="normal"><a href="#__codelineno-8-25">25</a></span>
+<span class="normal"><a href="#__codelineno-8-26">26</a></span>
+<span class="normal"><a href="#__codelineno-8-27">27</a></span>
+<span class="normal"><a href="#__codelineno-8-28">28</a></span>
+<span class="normal"><a href="#__codelineno-8-29">29</a></span>
+<span class="normal"><a href="#__codelineno-8-30">30</a></span>
+<span class="normal"><a href="#__codelineno-8-31">31</a></span>
+<span class="normal"><a href="#__codelineno-8-32">32</a></span>
+<span class="normal"><a href="#__codelineno-8-33">33</a></span>
+<span class="normal"><a href="#__codelineno-8-34">34</a></span>
+<span class="normal"><a href="#__codelineno-8-35">35</a></span>
+<span class="normal"><a href="#__codelineno-8-36">36</a></span>
+<span class="normal"><a href="#__codelineno-8-37">37</a></span>
+<span class="normal"><a href="#__codelineno-8-38">38</a></span>
+<span class="normal"><a href="#__codelineno-8-39">39</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="c1">#   1-dimensional lists</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="c1">#   initialization</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="n">list1</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="c1">#   routes - 1</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="nb">print</span> <span class="s2">&quot;list1 a </span><span class="si">%s</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">))</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">)):</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a>    <span class="nb">print</span> <span class="s2">&quot;list1[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">list1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="n">list1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">=</span><span class="mi">10</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="c1">#   routes - 2</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a><span class="nb">print</span> <span class="s2">&quot;list1 a </span><span class="si">%s</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">))</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">list1</span><span class="p">:</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a>    <span class="nb">print</span> <span class="n">element</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="c1">#   addition of two elements</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a><span class="n">list1</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">11</span><span class="p">])</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a><span class="c1">#   deletion of last two items</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a><span class="k">del</span> <span class="n">list1</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">list1</span><span class="p">)</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26"></a>
+<a id="__codelineno-8-27" name="__codelineno-8-27"></a><span class="c1">#  addition at the beginning of a tuple list</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">):</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29"></a>    <span class="n">list1</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31"></a>
+<a id="__codelineno-8-32" name="__codelineno-8-32"></a><span class="c1">#   mid-list insertion</span>
+<a id="__codelineno-8-33" name="__codelineno-8-33"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="mi">100</span><span class="p">):</span>
+<a id="__codelineno-8-34" name="__codelineno-8-34"></a>    <span class="n">list1</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36"></a>
+<a id="__codelineno-8-37" name="__codelineno-8-37"></a><span class="c1">#   mid-list deletion</span>
+<a id="__codelineno-8-38" name="__codelineno-8-38"></a><span class="k">del</span> <span class="n">list1</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>
+<a id="__codelineno-8-39" name="__codelineno-8-39"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">list1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>结果与前一个版本相同。</p>
+<p><a id="refheading382522423505"></a></p>
+<h3 id="342">3.4.2. <span style="color: #4f81bd">字典</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">该程序（bases_04）</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span>
+<span class="normal"><a href="#__codelineno-9-11">11</a></span>
+<span class="normal"><a href="#__codelineno-9-12">12</a></span>
+<span class="normal"><a href="#__codelineno-9-13">13</a></span>
+<span class="normal"><a href="#__codelineno-9-14">14</a></span>
+<span class="normal"><a href="#__codelineno-9-15">15</a></span>
+<span class="normal"><a href="#__codelineno-9-16">16</a></span>
+<span class="normal"><a href="#__codelineno-9-17">17</a></span>
+<span class="normal"><a href="#__codelineno-9-18">18</a></span>
+<span class="normal"><a href="#__codelineno-9-19">19</a></span>
+<span class="normal"><a href="#__codelineno-9-20">20</a></span>
+<span class="normal"><a href="#__codelineno-9-21">21</a></span>
+<span class="normal"><a href="#__codelineno-9-22">22</a></span>
+<span class="normal"><a href="#__codelineno-9-23">23</a></span>
+<span class="normal"><a href="#__codelineno-9-24">24</a></span>
+<span class="normal"><a href="#__codelineno-9-25">25</a></span>
+<span class="normal"><a href="#__codelineno-9-26">26</a></span>
+<span class="normal"><a href="#__codelineno-9-27">27</a></span>
+<span class="normal"><a href="#__codelineno-9-28">28</a></span>
+<span class="normal"><a href="#__codelineno-9-29">29</a></span>
+<span class="normal"><a href="#__codelineno-9-30">30</a></span>
+<span class="normal"><a href="#__codelineno-9-31">31</a></span>
+<span class="normal"><a href="#__codelineno-9-32">32</a></span>
+<span class="normal"><a href="#__codelineno-9-33">33</a></span>
+<span class="normal"><a href="#__codelineno-9-34">34</a></span>
+<span class="normal"><a href="#__codelineno-9-35">35</a></span>
+<span class="normal"><a href="#__codelineno-9-36">36</a></span>
+<span class="normal"><a href="#__codelineno-9-37">37</a></span>
+<span class="normal"><a href="#__codelineno-9-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">existe</span><span class="p">(</span><span class="n">conjoints</span><span class="p">,</span><span class="n">mari</span><span class="p">):</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>    <span class="c1">#  checks whether the husband key exists in the joint dictionary</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>    <span class="k">if</span><span class="p">(</span><span class="n">conjoints</span><span class="o">.</span><span class="n">has_key</span><span class="p">(</span><span class="n">mari</span><span class="p">)):</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>        <span class="nb">print</span> <span class="s2">&quot;La cle [</span><span class="si">%s</span><span class="s2">] existe associee a la valeur [</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">mari</span><span class="p">,</span> <span class="n">conjoints</span><span class="p">[</span><span class="n">mari</span><span class="p">])</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>        <span class="nb">print</span> <span class="s2">&quot;La cle [</span><span class="si">%s</span><span class="s2">] n&#39;existe pas&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">mari</span><span class="p">)</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11"></a><span class="c1">#    ----------------------------- Main</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a><span class="c1">#    dictionaries</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13"></a><span class="n">conjoints</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Pierre&quot;</span><span class="p">:</span><span class="s2">&quot;Gisele&quot;</span><span class="p">,</span> <span class="s2">&quot;Paul&quot;</span><span class="p">:</span><span class="s2">&quot;Virginie&quot;</span><span class="p">,</span> <span class="s2">&quot;Jacques&quot;</span><span class="p">:</span><span class="s2">&quot;Lucette&quot;</span><span class="p">,</span><span class="s2">&quot;Jean&quot;</span><span class="p">:</span><span class="s2">&quot;&quot;</span><span class="p">}</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14"></a>
+<a id="__codelineno-9-15" name="__codelineno-9-15"></a><span class="c1">#    routes - 1</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16"></a><span class="nb">print</span> <span class="s2">&quot;Nombre d&#39;elements du dictionnaire : </span><span class="si">%s</span><span class="s2"> &quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">conjoints</span><span class="p">))</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17"></a><span class="k">for</span> <span class="p">(</span><span class="n">cle</span><span class="p">,</span><span class="n">valeur</span><span class="p">)</span> <span class="ow">in</span> <span class="n">conjoints</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18"></a>    <span class="nb">print</span> <span class="s2">&quot;conjoints[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">cle</span><span class="p">,</span><span class="n">valeur</span><span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19"></a>
+<a id="__codelineno-9-20" name="__codelineno-9-20"></a><span class="c1">#    list of dictionary keys</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21"></a><span class="nb">print</span> <span class="s2">&quot;liste des cles-------------&quot;</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22"></a><span class="n">cles</span><span class="o">=</span><span class="n">conjoints</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">cles</span><span class="p">)</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24"></a>
+<a id="__codelineno-9-25" name="__codelineno-9-25"></a><span class="c1">#  list of dictionary values</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26"></a><span class="nb">print</span> <span class="s2">&quot;liste des valeurs------------&quot;</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27"></a><span class="n">valeurs</span><span class="o">=</span><span class="n">conjoints</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+<a id="__codelineno-9-28" name="__codelineno-9-28"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">valeurs</span><span class="p">)</span>
+<a id="__codelineno-9-29" name="__codelineno-9-29"></a>
+<a id="__codelineno-9-30" name="__codelineno-9-30"></a><span class="c1">#    key search</span>
+<a id="__codelineno-9-31" name="__codelineno-9-31"></a><span class="n">existe</span><span class="p">(</span><span class="n">conjoints</span><span class="p">,</span><span class="s2">&quot;Jacques&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-32" name="__codelineno-9-32"></a><span class="n">existe</span><span class="p">(</span><span class="n">conjoints</span><span class="p">,</span><span class="s2">&quot;Lucette&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-33" name="__codelineno-9-33"></a><span class="n">existe</span><span class="p">(</span><span class="n">conjoints</span><span class="p">,</span><span class="s2">&quot;Jean&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-34" name="__codelineno-9-34"></a>
+<a id="__codelineno-9-35" name="__codelineno-9-35"></a><span class="c1">#  deleting a key-value</span>
+<a id="__codelineno-9-36" name="__codelineno-9-36"></a><span class="k">del</span> <span class="p">(</span><span class="n">conjoints</span><span class="p">[</span><span class="s2">&quot;Jean&quot;</span><span class="p">])</span>
+<a id="__codelineno-9-37" name="__codelineno-9-37"></a><span class="nb">print</span> <span class="s2">&quot;Nombre d&#39;elements du dictionnaire : </span><span class="si">%s</span><span class="s2"> &quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">conjoints</span><span class="p">))</span>
+<a id="__codelineno-9-38" name="__codelineno-9-38"></a><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="n">conjoints</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 17 行：<em>couples.items()</em> 返回 <em>couples</em> 字典中 (键, 值) 对的列表<em>；</em></li>
+<li>第 22 行：<em>conjoints.keys()</em> 返回 <em>conjoints</em> 字典的键<em>；</em></li>
+<li>第 27 行：<em>conjoints.values()</em> 返回 <em>conjoints</em> 字典中的值<em>；</em></li>
+<li>第 7 行：<em>spouses.has_key(husband)</em> 若 <em>spouses</em> 字典中存在 <em>husband</em> 键则返回 <em>True</em>，否则返回 <em>False</em>；</li>
+<li>第 38 行：字典内容可以显示在单行中。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>Nombre d&#39;elements du dictionnaire : 4
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>conjoints[Paul]=Virginie
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a>conjoints[Jean]=
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>conjoints[Pierre]=Gisele
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a>conjoints[Jacques]=Lucette
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a>liste des cles-------------
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a>[&#39;Paul&#39;, &#39;Jean&#39;, &#39;Pierre&#39;, &#39;Jacques&#39;]
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a>liste des valeurs------------
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a>[&#39;Virginie&#39;, &#39;&#39;, &#39;Gisele&#39;, &#39;Lucette&#39;]
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a>La cle [Jacques] existe associee a la valeur [Lucette]
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a>La cle [Lucette] n&#39;existe pas
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a>La cle [Jean] existe associee a la valeur []
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a>Nombre d&#39;elements du dictionnaire : 3
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a>{&#39;Paul&#39;: &#39;Virginie&#39;, &#39;Pierre&#39;: &#39;Gisele&#39;, &#39;Jacques&#39;: &#39;Lucette&#39;}
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382542423505"></a></p>
+<h3 id="343">3.4.3. <span style="color: #4f81bd">元组</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_05)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span>
+<span class="normal"><a href="#__codelineno-11-13">13</a></span>
+<span class="normal"><a href="#__codelineno-11-14">14</a></span>
+<span class="normal"><a href="#__codelineno-11-15">15</a></span>
+<span class="normal"><a href="#__codelineno-11-16">16</a></span>
+<span class="normal"><a href="#__codelineno-11-17">17</a></span>
+<span class="normal"><a href="#__codelineno-11-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="c1">#   tuples</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="c1">#   initialization</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="n">tab1</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="c1">#   routes - 1</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a><span class="nb">print</span> <span class="s2">&quot;tab1 a </span><span class="si">%s</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tab1</span><span class="p">))</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tab1</span><span class="p">)):</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>    <span class="nb">print</span> <span class="s2">&quot;tab1[</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">tab1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a><span class="c1">#   routes - 2</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a><span class="nb">print</span> <span class="s2">&quot;tab1 a </span><span class="si">%s</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tab1</span><span class="p">))</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14"></a><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">tab1</span><span class="p">:</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15"></a>    <span class="nb">print</span> <span class="n">element</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16"></a>
+<a id="__codelineno-11-17" name="__codelineno-11-17"></a><span class="c1">#   element modification</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18"></a><span class="n">tab1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">=-</span><span class="mi">1</span>
+</code></pre></div></td></tr></table></div>
+<p><em><span style="color: #008080"> </span></em></p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-12-10">10</a></span>
+<span class="normal"><a href="#__codelineno-12-11">11</a></span>
+<span class="normal"><a href="#__codelineno-12-12">12</a></span>
+<span class="normal"><a href="#__codelineno-12-13">13</a></span>
+<span class="normal"><a href="#__codelineno-12-14">14</a></span>
+<span class="normal"><a href="#__codelineno-12-15">15</a></span>
+<span class="normal"><a href="#__codelineno-12-16">16</a></span>
+<span class="normal"><a href="#__codelineno-12-17">17</a></span>
+<span class="normal"><a href="#__codelineno-12-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a>tab1 a 6 elements
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a>tab1[0]=0
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a>tab1[1]=1
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a>tab1[2]=2
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a>tab1[3]=3
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a>tab1[4]=4
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a>tab1[5]=5
+<a id="__codelineno-12-8" name="__codelineno-12-8"></a>tab1 a 6 elements
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a>0
+<a id="__codelineno-12-10" name="__codelineno-12-10"></a>1
+<a id="__codelineno-12-11" name="__codelineno-12-11"></a>2
+<a id="__codelineno-12-12" name="__codelineno-12-12"></a>3
+<a id="__codelineno-12-13" name="__codelineno-12-13"></a>4
+<a id="__codelineno-12-14" name="__codelineno-12-14"></a>5
+<a id="__codelineno-12-15" name="__codelineno-12-15"></a>Traceback (most recent call last):
+<a id="__codelineno-12-16" name="__codelineno-12-16"></a>  File &quot;exemple_05.py&quot;, line 18, in &lt;module&gt;
+<a id="__codelineno-12-17" name="__codelineno-12-17"></a>    tab1[0]=-1
+<a id="__codelineno-12-18" name="__codelineno-12-18"></a>TypeError: &#39;tuple&#39; object does not support item assignment
+</code></pre></div></td></tr></table></div>
+<p>注释：</p>
+<ul>
+<li>结果中的第 15–18 行：表明元组无法被修改。
+<a id="refheading382562423505"></a></li>
+</ul>
+<h3 id="344">3.4.4. <span style="color: #4f81bd">多维列表</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_06)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-13-10">10</a></span>
+<span class="normal"><a href="#__codelineno-13-11">11</a></span>
+<span class="normal"><a href="#__codelineno-13-12">12</a></span>
+<span class="normal"><a href="#__codelineno-13-13">13</a></span>
+<span class="normal"><a href="#__codelineno-13-14">14</a></span>
+<span class="normal"><a href="#__codelineno-13-15">15</a></span>
+<span class="normal"><a href="#__codelineno-13-16">16</a></span>
+<span class="normal"><a href="#__codelineno-13-17">17</a></span>
+<span class="normal"><a href="#__codelineno-13-18">18</a></span>
+<span class="normal"><a href="#__codelineno-13-19">19</a></span>
+<span class="normal"><a href="#__codelineno-13-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="c1">#   multidimensional lists</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="c1">#   initialization</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="n">multi</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">13</span><span class="p">],</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span><span class="mi">21</span><span class="p">,</span><span class="mi">22</span><span class="p">,</span><span class="mi">23</span><span class="p">,</span><span class="mi">24</span><span class="p">]]</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8"></a><span class="c1">#   route</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9"></a><span class="k">for</span> <span class="n">i1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">multi</span><span class="p">)):</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10"></a>    <span class="k">for</span> <span class="n">i2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">multi</span><span class="p">[</span><span class="n">i1</span><span class="p">])):</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11"></a>        <span class="nb">print</span> <span class="s2">&quot;multi[</span><span class="si">%s</span><span class="s2">][</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i1</span><span class="p">,</span><span class="n">i2</span><span class="p">,</span><span class="n">multi</span><span class="p">[</span><span class="n">i1</span><span class="p">][</span><span class="n">i2</span><span class="p">])</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12"></a>
+<a id="__codelineno-13-13" name="__codelineno-13-13"></a><span class="c1">#   multidimensional dictionaries</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14"></a><span class="c1">#   initialization</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15"></a><span class="n">multi</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;zero&quot;</span><span class="p">:[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;un&quot;</span><span class="p">:[</span><span class="mi">10</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">13</span><span class="p">],</span> <span class="s2">&quot;deux&quot;</span><span class="p">:[</span><span class="mi">20</span><span class="p">,</span><span class="mi">21</span><span class="p">,</span><span class="mi">22</span><span class="p">,</span><span class="mi">23</span><span class="p">,</span><span class="mi">24</span><span class="p">]}</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17"></a><span class="c1">#   route</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18"></a><span class="k">for</span> <span class="p">(</span><span class="n">cle</span><span class="p">,</span><span class="n">valeur</span><span class="p">)</span> <span class="ow">in</span> <span class="n">multi</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19"></a>    <span class="k">for</span> <span class="n">i2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">multi</span><span class="p">[</span><span class="n">cle</span><span class="p">])):</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20"></a>        <span class="nb">print</span> <span class="s2">&quot;multi[</span><span class="si">%s</span><span class="s2">][</span><span class="si">%s</span><span class="s2">]=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">cle</span><span class="p">,</span><span class="n">i2</span><span class="p">,</span><span class="n">multi</span><span class="p">[</span><span class="n">cle</span><span class="p">][</span><span class="n">i2</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span>
+<span class="normal"><a href="#__codelineno-14-11">11</a></span>
+<span class="normal"><a href="#__codelineno-14-12">12</a></span>
+<span class="normal"><a href="#__codelineno-14-13">13</a></span>
+<span class="normal"><a href="#__codelineno-14-14">14</a></span>
+<span class="normal"><a href="#__codelineno-14-15">15</a></span>
+<span class="normal"><a href="#__codelineno-14-16">16</a></span>
+<span class="normal"><a href="#__codelineno-14-17">17</a></span>
+<span class="normal"><a href="#__codelineno-14-18">18</a></span>
+<span class="normal"><a href="#__codelineno-14-19">19</a></span>
+<span class="normal"><a href="#__codelineno-14-20">20</a></span>
+<span class="normal"><a href="#__codelineno-14-21">21</a></span>
+<span class="normal"><a href="#__codelineno-14-22">22</a></span>
+<span class="normal"><a href="#__codelineno-14-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>multi[0][0]=0
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>multi[0][1]=1
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>multi[0][2]=2
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>multi[1][0]=10
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a>multi[1][1]=11
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a>multi[1][2]=12
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a>multi[1][3]=13
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a>multi[2][0]=20
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a>multi[2][1]=21
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a>multi[2][2]=22
+<a id="__codelineno-14-11" name="__codelineno-14-11"></a>multi[2][3]=23
+<a id="__codelineno-14-12" name="__codelineno-14-12"></a>multi[2][4]=24
+<a id="__codelineno-14-13" name="__codelineno-14-13"></a>multi[zero][0]=0
+<a id="__codelineno-14-14" name="__codelineno-14-14"></a>multi[zero][1]=1
+<a id="__codelineno-14-15" name="__codelineno-14-15"></a>multi[un][0]=10
+<a id="__codelineno-14-16" name="__codelineno-14-16"></a>multi[un][1]=11
+<a id="__codelineno-14-17" name="__codelineno-14-17"></a>multi[un][2]=12
+<a id="__codelineno-14-18" name="__codelineno-14-18"></a>multi[un][3]=13
+<a id="__codelineno-14-19" name="__codelineno-14-19"></a>multi[deux][0]=20
+<a id="__codelineno-14-20" name="__codelineno-14-20"></a>multi[deux][1]=21
+<a id="__codelineno-14-21" name="__codelineno-14-21"></a>multi[deux][2]=22
+<a id="__codelineno-14-22" name="__codelineno-14-22"></a>multi[deux][3]=23
+<a id="__codelineno-14-23" name="__codelineno-14-23"></a>multi[deux][4]=24
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382582423505"></a></p>
+<h3 id="345">3.4.5. <span style="color: #4f81bd">字符串与列表之间的关联</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_07)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=Utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># chaîne vers liste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">chaine<span style="color:#008080">=</span><span style="color:#a31515">&#x27;1:2:3:4&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tab<span style="color:#008080">=</span>chaine<span style="color:#0000ff">.</span>split<span style="color:#008080">(</span><span style="color:#a31515">&#x27;:&#x27;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> type<span style="color:#008080">(</span>tab<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># affichage liste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;tab a %s elements&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>len<span style="color:#008080">(</span>tab<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;%s&quot;</span><span style="color:#008080">)</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>tab<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># liste vers chaîne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">chaine2<span style="color:#008080">=</span><span style="color:#a31515">&quot;:&quot;</span><span style="color:#0000ff">.</span>join<span style="color:#008080">(</span>tab<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;chaine2=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>chaine2<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ajoutons un champ vide</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">chaine<span style="color:#008080">+=</span><span style="color:#a31515">&quot;:&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;chaine=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>chaine<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tab<span style="color:#008080">=</span>chaine<span style="color:#0000ff">.</span>split<span style="color:#008080">(</span><span style="color:#a31515">&quot;:&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># affichage liste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;tab a %s elements&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>len<span style="color:#008080">(</span>tab<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;%s&quot;</span><span style="color:#008080">)</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>tab<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ajoutons de nouveau un champ vide</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">chaine<span style="color:#008080">+=</span><span style="color:#a31515">&quot;:&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;chaine=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>chaine<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tab<span style="color:#008080">=</span>chaine<span style="color:#0000ff">.</span>split<span style="color:#008080">(</span><span style="color:#a31515">&quot;:&quot;</span><span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># affichage liste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;tab a %s elements&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>len<span style="color:#008080">(</span>tab<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#008080">(</span><span style="color:#a31515">&quot;%s&quot;</span><span style="color:#008080">)</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>tab<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+</code></pre></div>
+
+<p>注：</p>
+<ul>
+<li>第 5 行：<em>string.split(separator)</em> 方法将<em>字符串 string</em> 按<em>分隔符 separator</em> 分割为多个元素，并将其作为列表返回。因此，表达式 <em>&#x27;1:2:3:4&#x27;.split(&quot;:&quot;)</em> 返回列表 <em>(&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;4&#x27;);</em></li>
+<li>第 13 行：<em>&#x27;separator&#x27;.join(list)</em> 返回字符串 <em>&#x27;list[0]+separator+list[1]+separator+...&#x27;。</em></li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-15-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-15-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-15-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-15-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-15-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-15-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-15-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>&lt;type &#39;list&#39;&gt;
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a>tab a 4 elements
+<a id="__codelineno-15-3" name="__codelineno-15-3"></a>[&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;]
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a>chaine2=1:2:3:4
+<a id="__codelineno-15-5" name="__codelineno-15-5"></a>chaine=1:2:3:4:
+<a id="__codelineno-15-6" name="__codelineno-15-6"></a>tab a 5 elements
+<a id="__codelineno-15-7" name="__codelineno-15-7"></a>[&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;&#39;]
+<a id="__codelineno-15-8" name="__codelineno-15-8"></a>chaine=1:2:3:4::
+<a id="__codelineno-15-9" name="__codelineno-15-9"></a>tab a 6 elements
+<a id="__codelineno-15-10" name="__codelineno-15-10"></a>[&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;&#39;, &#39;&#39;]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382602423505"></a></p>
+<h2 id="35">3.5. <span style="color: #4f81bd">正则表达式</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_09)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-16-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-16-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-16-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-16-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-16-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-16-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-16-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-16-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-16-10">10</a></span>
+<span class="normal"><a href="#__codelineno-16-11">11</a></span>
+<span class="normal"><a href="#__codelineno-16-12">12</a></span>
+<span class="normal"><a href="#__codelineno-16-13">13</a></span>
+<span class="normal"><a href="#__codelineno-16-14">14</a></span>
+<span class="normal"><a href="#__codelineno-16-15">15</a></span>
+<span class="normal"><a href="#__codelineno-16-16">16</a></span>
+<span class="normal"><a href="#__codelineno-16-17">17</a></span>
+<span class="normal"><a href="#__codelineno-16-18">18</a></span>
+<span class="normal"><a href="#__codelineno-16-19">19</a></span>
+<span class="normal"><a href="#__codelineno-16-20">20</a></span>
+<span class="normal"><a href="#__codelineno-16-21">21</a></span>
+<span class="normal"><a href="#__codelineno-16-22">22</a></span>
+<span class="normal"><a href="#__codelineno-16-23">23</a></span>
+<span class="normal"><a href="#__codelineno-16-24">24</a></span>
+<span class="normal"><a href="#__codelineno-16-25">25</a></span>
+<span class="normal"><a href="#__codelineno-16-26">26</a></span>
+<span class="normal"><a href="#__codelineno-16-27">27</a></span>
+<span class="normal"><a href="#__codelineno-16-28">28</a></span>
+<span class="normal"><a href="#__codelineno-16-29">29</a></span>
+<span class="normal"><a href="#__codelineno-16-30">30</a></span>
+<span class="normal"><a href="#__codelineno-16-31">31</a></span>
+<span class="normal"><a href="#__codelineno-16-32">32</a></span>
+<span class="normal"><a href="#__codelineno-16-33">33</a></span>
+<span class="normal"><a href="#__codelineno-16-34">34</a></span>
+<span class="normal"><a href="#__codelineno-16-35">35</a></span>
+<span class="normal"><a href="#__codelineno-16-36">36</a></span>
+<span class="normal"><a href="#__codelineno-16-37">37</a></span>
+<span class="normal"><a href="#__codelineno-16-38">38</a></span>
+<span class="normal"><a href="#__codelineno-16-39">39</a></span>
+<span class="normal"><a href="#__codelineno-16-40">40</a></span>
+<span class="normal"><a href="#__codelineno-16-41">41</a></span>
+<span class="normal"><a href="#__codelineno-16-42">42</a></span>
+<span class="normal"><a href="#__codelineno-16-43">43</a></span>
+<span class="normal"><a href="#__codelineno-16-44">44</a></span>
+<span class="normal"><a href="#__codelineno-16-45">45</a></span>
+<span class="normal"><a href="#__codelineno-16-46">46</a></span>
+<span class="normal"><a href="#__codelineno-16-47">47</a></span>
+<span class="normal"><a href="#__codelineno-16-48">48</a></span>
+<span class="normal"><a href="#__codelineno-16-49">49</a></span>
+<span class="normal"><a href="#__codelineno-16-50">50</a></span>
+<span class="normal"><a href="#__codelineno-16-51">51</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a>
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="c1"># --------------------------------------------------------------------------</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="n">chaine</span><span class="p">):</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7"></a>    <span class="c1">#  compares chain chain with model chain</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8"></a>    <span class="c1">#    displaying results</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9"></a>    <span class="nb">print</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resultats(</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">chaine</span><span class="p">,</span><span class="n">modele</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10"></a>    <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="n">chaine</span><span class="p">)</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11"></a>    <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12"></a>        <span class="nb">print</span> <span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14"></a>        <span class="nb">print</span> <span class="s2">&quot;La chaine [</span><span class="si">%s</span><span class="s2">] ne correspond pas au modele [</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">chaine</span><span class="p">,</span><span class="n">modele</span><span class="p">)</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17"></a><span class="c1">#  regular expressions in python</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18"></a><span class="c1">#  retrieve the various fields of a string</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19"></a><span class="c1">#  the model: a sequence of numbers surrounded by any characters</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20"></a><span class="c1">#  you only want to retrieve the sequence of digits</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21"></a><span class="n">modele</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;^.*?(\d+).*?$&quot;</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22"></a>
+<a id="__codelineno-16-23" name="__codelineno-16-23"></a><span class="c1">#  the chain is compared with the</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;xyz1234abcd&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;12 34&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;abcd&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28"></a><span class="c1">#  the model: a sequence of numbers surrounded by any characters</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29"></a><span class="c1">#  we want the sequence of digits and the fields that follow and precede them</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30"></a><span class="n">modele</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;^(.*?)(\d+)(.*?)$&quot;</span>
+<a id="__codelineno-16-31" name="__codelineno-16-31"></a>
+<a id="__codelineno-16-32" name="__codelineno-16-32"></a><span class="c1">#  the chain is compared with the</span>
+<a id="__codelineno-16-33" name="__codelineno-16-33"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;xyz1234abcd&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-34" name="__codelineno-16-34"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;12 34&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-35" name="__codelineno-16-35"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;abcd&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-36" name="__codelineno-16-36"></a>
+<a id="__codelineno-16-37" name="__codelineno-16-37"></a><span class="c1">#  the template - a date in dd/mm/yy format</span>
+<a id="__codelineno-16-38" name="__codelineno-16-38"></a><span class="n">modele</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;^\s*(\d\d)\/(\d\d)\/(\d\d)\s*$&quot;</span>
+<a id="__codelineno-16-39" name="__codelineno-16-39"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;10/05/97&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-40" name="__codelineno-16-40"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot; 04/04/01 &quot;</span><span class="p">)</span>
+<a id="__codelineno-16-41" name="__codelineno-16-41"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;5/1/01&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-42" name="__codelineno-16-42"></a>
+<a id="__codelineno-16-43" name="__codelineno-16-43"></a><span class="c1">#  the model - a decimal number</span>
+<a id="__codelineno-16-44" name="__codelineno-16-44"></a><span class="n">modele</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$&quot;</span>
+<a id="__codelineno-16-45" name="__codelineno-16-45"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;187.8&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-46" name="__codelineno-16-46"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;-0.6&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-47" name="__codelineno-16-47"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;4&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-48" name="__codelineno-16-48"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;.6&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-49" name="__codelineno-16-49"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot;4.&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-50" name="__codelineno-16-50"></a><span class="n">compare</span><span class="p">(</span><span class="n">modele</span><span class="p">,</span><span class="s2">&quot; + 4&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-51" name="__codelineno-16-51"></a><span class="c1">#    end</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>请注意第 3 行导入的模块。它包含用于处理正则表达式的函数；</li>
+<li>第 10 行：将字符串与正则表达式（模式）进行比较，如果字符串与模式匹配则返回 <em>True</em>，否则返回 <em>False</em>；</li>
+<li>第 12 行：<em>match.groups()</em> 是一个元组，其元素是字符串中与正则表达式中括号内的元素匹配的部分。在以下模式中：</li>
+<li><em>^.*?(\d+).*?，match.groups</em>() 将是一个单元素元组；</li>
+<li><em>^(.*?)(\d+)(.*?)$</em>，此时 <em>match.groups</em>() 将是一个包含 3 个元素的元组。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-17-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-17-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-17-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-17-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-17-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-17-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-17-10">10</a></span>
+<span class="normal"><a href="#__codelineno-17-11">11</a></span>
+<span class="normal"><a href="#__codelineno-17-12">12</a></span>
+<span class="normal"><a href="#__codelineno-17-13">13</a></span>
+<span class="normal"><a href="#__codelineno-17-14">14</a></span>
+<span class="normal"><a href="#__codelineno-17-15">15</a></span>
+<span class="normal"><a href="#__codelineno-17-16">16</a></span>
+<span class="normal"><a href="#__codelineno-17-17">17</a></span>
+<span class="normal"><a href="#__codelineno-17-18">18</a></span>
+<span class="normal"><a href="#__codelineno-17-19">19</a></span>
+<span class="normal"><a href="#__codelineno-17-20">20</a></span>
+<span class="normal"><a href="#__codelineno-17-21">21</a></span>
+<span class="normal"><a href="#__codelineno-17-22">22</a></span>
+<span class="normal"><a href="#__codelineno-17-23">23</a></span>
+<span class="normal"><a href="#__codelineno-17-24">24</a></span>
+<span class="normal"><a href="#__codelineno-17-25">25</a></span>
+<span class="normal"><a href="#__codelineno-17-26">26</a></span>
+<span class="normal"><a href="#__codelineno-17-27">27</a></span>
+<span class="normal"><a href="#__codelineno-17-28">28</a></span>
+<span class="normal"><a href="#__codelineno-17-29">29</a></span>
+<span class="normal"><a href="#__codelineno-17-30">30</a></span>
+<span class="normal"><a href="#__codelineno-17-31">31</a></span>
+<span class="normal"><a href="#__codelineno-17-32">32</a></span>
+<span class="normal"><a href="#__codelineno-17-33">33</a></span>
+<span class="normal"><a href="#__codelineno-17-34">34</a></span>
+<span class="normal"><a href="#__codelineno-17-35">35</a></span>
+<span class="normal"><a href="#__codelineno-17-36">36</a></span>
+<span class="normal"><a href="#__codelineno-17-37">37</a></span>
+<span class="normal"><a href="#__codelineno-17-38">38</a></span>
+<span class="normal"><a href="#__codelineno-17-39">39</a></span>
+<span class="normal"><a href="#__codelineno-17-40">40</a></span>
+<span class="normal"><a href="#__codelineno-17-41">41</a></span>
+<span class="normal"><a href="#__codelineno-17-42">42</a></span>
+<span class="normal"><a href="#__codelineno-17-43">43</a></span>
+<span class="normal"><a href="#__codelineno-17-44">44</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>Resultats(xyz1234abcd,^.*?(\d+).*?$)
+<a id="__codelineno-17-2" name="__codelineno-17-2"></a>(&#39;1234&#39;,)
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4"></a>Resultats(12 34,^.*?(\d+).*?$)
+<a id="__codelineno-17-5" name="__codelineno-17-5"></a>(&#39;12&#39;,)
+<a id="__codelineno-17-6" name="__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7"></a>Resultats(abcd,^.*?(\d+).*?$)
+<a id="__codelineno-17-8" name="__codelineno-17-8"></a>La chaine [abcd] ne correspond pas au modele [^.*?(\d+).*?$]
+<a id="__codelineno-17-9" name="__codelineno-17-9"></a>
+<a id="__codelineno-17-10" name="__codelineno-17-10"></a>Resultats(xyz1234abcd,^(.*?)(\d+)(.*?)$)
+<a id="__codelineno-17-11" name="__codelineno-17-11"></a>(&#39;xyz&#39;, &#39;1234&#39;, &#39;abcd&#39;)
+<a id="__codelineno-17-12" name="__codelineno-17-12"></a>
+<a id="__codelineno-17-13" name="__codelineno-17-13"></a>Resultats(12 34,^(.*?)(\d+)(.*?)$)
+<a id="__codelineno-17-14" name="__codelineno-17-14"></a>(&#39;&#39;, &#39;12&#39;, &#39; 34&#39;)
+<a id="__codelineno-17-15" name="__codelineno-17-15"></a>
+<a id="__codelineno-17-16" name="__codelineno-17-16"></a>Resultats(abcd,^(.*?)(\d+)(.*?)$)
+<a id="__codelineno-17-17" name="__codelineno-17-17"></a>La chaine [abcd] ne correspond pas au modele [^(.*?)(\d+)(.*?)$]
+<a id="__codelineno-17-18" name="__codelineno-17-18"></a>
+<a id="__codelineno-17-19" name="__codelineno-17-19"></a>Resultats(10/05/97,^\s*(\d\d)\/(\d\d)\/(\d\d)\s*$)
+<a id="__codelineno-17-20" name="__codelineno-17-20"></a>(&#39;10&#39;, &#39;05&#39;, &#39;97&#39;)
+<a id="__codelineno-17-21" name="__codelineno-17-21"></a>
+<a id="__codelineno-17-22" name="__codelineno-17-22"></a>Resultats( 04/04/01 ,^\s*(\d\d)\/(\d\d)\/(\d\d)\s*$)
+<a id="__codelineno-17-23" name="__codelineno-17-23"></a>(&#39;04&#39;, &#39;04&#39;, &#39;01&#39;)
+<a id="__codelineno-17-24" name="__codelineno-17-24"></a>
+<a id="__codelineno-17-25" name="__codelineno-17-25"></a>Resultats(5/1/01,^\s*(\d\d)\/(\d\d)\/(\d\d)\s*$)
+<a id="__codelineno-17-26" name="__codelineno-17-26"></a>La chaine [5/1/01] ne correspond pas au modele [^\s*(\d\d)\/(\d\d)\/(\d\d)\s*$]
+<a id="__codelineno-17-27" name="__codelineno-17-27"></a>
+<a id="__codelineno-17-28" name="__codelineno-17-28"></a>Resultats(187.8,^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$)
+<a id="__codelineno-17-29" name="__codelineno-17-29"></a>(&#39;&#39;, &#39;187.8&#39;)
+<a id="__codelineno-17-30" name="__codelineno-17-30"></a>
+<a id="__codelineno-17-31" name="__codelineno-17-31"></a>Resultats(-0.6,^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$)
+<a id="__codelineno-17-32" name="__codelineno-17-32"></a>(&#39;-&#39;, &#39;0.6&#39;)
+<a id="__codelineno-17-33" name="__codelineno-17-33"></a>
+<a id="__codelineno-17-34" name="__codelineno-17-34"></a>Resultats(4,^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$)
+<a id="__codelineno-17-35" name="__codelineno-17-35"></a>(&#39;&#39;, &#39;4&#39;)
+<a id="__codelineno-17-36" name="__codelineno-17-36"></a>
+<a id="__codelineno-17-37" name="__codelineno-17-37"></a>Resultats(.6,^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$)
+<a id="__codelineno-17-38" name="__codelineno-17-38"></a>(&#39;&#39;, &#39;.6&#39;)
+<a id="__codelineno-17-39" name="__codelineno-17-39"></a>
+<a id="__codelineno-17-40" name="__codelineno-17-40"></a>Resultats(4.,^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$)
+<a id="__codelineno-17-41" name="__codelineno-17-41"></a>(&#39;&#39;, &#39;4.&#39;)
+<a id="__codelineno-17-42" name="__codelineno-17-42"></a>
+<a id="__codelineno-17-43" name="__codelineno-17-43"></a>Resultats( + 4,^\s*([+|-]?)\s*(\d+\.\d*|\.\d+|\d+)\s*$)
+<a id="__codelineno-17-44" name="__codelineno-17-44"></a>(&#39;+&#39;, &#39;4&#39;)
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382622423505"></a></p>
+<h2 id="36">3.6. <span style="color: #4f81bd">函数参数传递模式</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_10)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-18-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-18-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-18-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-18-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-18-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-18-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-18-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-18-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-18-10">10</a></span>
+<span class="normal"><a href="#__codelineno-18-11">11</a></span>
+<span class="normal"><a href="#__codelineno-18-12">12</a></span>
+<span class="normal"><a href="#__codelineno-18-13">13</a></span>
+<span class="normal"><a href="#__codelineno-18-14">14</a></span>
+<span class="normal"><a href="#__codelineno-18-15">15</a></span>
+<span class="normal"><a href="#__codelineno-18-16">16</a></span>
+<span class="normal"><a href="#__codelineno-18-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">f1</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4"></a>    <span class="n">a</span><span class="o">=</span><span class="mi">2</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5"></a>
+<a id="__codelineno-18-6" name="__codelineno-18-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">f2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7"></a>    <span class="n">a</span><span class="o">=</span><span class="mi">2</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8"></a>    <span class="n">b</span><span class="o">=</span><span class="mi">3</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10"></a>
+<a id="__codelineno-18-11" name="__codelineno-18-11"></a><span class="c1">#    ------------------------ hand</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12"></a><span class="n">x</span><span class="o">=</span><span class="mi">1</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13"></a><span class="n">f1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14"></a><span class="nb">print</span> <span class="s2">&quot;x=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15"></a><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16"></a><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span><span class="o">=</span><span class="n">f2</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17"></a><span class="nb">print</span> <span class="s2">&quot;x=</span><span class="si">%s</span><span class="s2">, y=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span>
+<span class="normal"><a href="#__codelineno-19-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a>x=1
+<a id="__codelineno-19-2" name="__codelineno-19-2"></a>x=2, y=3
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>在 Python 中，一切都是对象。有些对象被称为“不可变”：它们无法被修改。数字、字符串和元组就属于这种情况。当 Python 对象作为参数传递给函数时，传递的是对象的引用，除非这些对象是“不可变”的，在这种情况下，传递的是对象的值；</li>
+<li>函数 <em>f1</em>（第 3 行）和 <em>f2</em>（第 6 行）旨在演示输出参数的传递。我们希望函数的实际参数能被该函数修改；</li>
+<li>第 3–4 行：函数 <em>f1</em> 修改了其形式参数 a。我们需要确认实际参数是否也会被修改。</li>
+<li>第 12–13 行：实际参数为 <em>x = 1</em>。第 1 行的结果表明实际参数未被修改。因此，实际参数 <strong>x</strong> 和形式参数 <strong>a</strong> 是<strong>两个不同的对象；</strong></li>
+<li>第 6–9 行：函数 <em>f2</em> 修改了其形式参数 <strong>a</strong> 和 <strong>b</strong>，并将它们作为结果返回；</li>
+<li>第 15–16 行：将实际参数 (x, y) 传递给 <em>f2</em>，并将 <em>f2</em> 的结果赋值给 (x, y)。结果的第 2 行显示，实际参数 (x, y) 已被修改。</li>
+</ul>
+<p>我们得出结论：当“不可变”对象作为输出参数时，它们必须是函数返回结果的一部分。</p>
+<p><a id="refheading382642423505"></a></p>
+<h2 id="37">3.7. <span style="color: #4f81bd">文本文件</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (bases_11)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-20-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-20-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-20-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-20-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-20-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-20-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-20-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-20-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-20-10">10</a></span>
+<span class="normal"><a href="#__codelineno-20-11">11</a></span>
+<span class="normal"><a href="#__codelineno-20-12">12</a></span>
+<span class="normal"><a href="#__codelineno-20-13">13</a></span>
+<span class="normal"><a href="#__codelineno-20-14">14</a></span>
+<span class="normal"><a href="#__codelineno-20-15">15</a></span>
+<span class="normal"><a href="#__codelineno-20-16">16</a></span>
+<span class="normal"><a href="#__codelineno-20-17">17</a></span>
+<span class="normal"><a href="#__codelineno-20-18">18</a></span>
+<span class="normal"><a href="#__codelineno-20-19">19</a></span>
+<span class="normal"><a href="#__codelineno-20-20">20</a></span>
+<span class="normal"><a href="#__codelineno-20-21">21</a></span>
+<span class="normal"><a href="#__codelineno-20-22">22</a></span>
+<span class="normal"><a href="#__codelineno-20-23">23</a></span>
+<span class="normal"><a href="#__codelineno-20-24">24</a></span>
+<span class="normal"><a href="#__codelineno-20-25">25</a></span>
+<span class="normal"><a href="#__codelineno-20-26">26</a></span>
+<span class="normal"><a href="#__codelineno-20-27">27</a></span>
+<span class="normal"><a href="#__codelineno-20-28">28</a></span>
+<span class="normal"><a href="#__codelineno-20-29">29</a></span>
+<span class="normal"><a href="#__codelineno-20-30">30</a></span>
+<span class="normal"><a href="#__codelineno-20-31">31</a></span>
+<span class="normal"><a href="#__codelineno-20-32">32</a></span>
+<span class="normal"><a href="#__codelineno-20-33">33</a></span>
+<span class="normal"><a href="#__codelineno-20-34">34</a></span>
+<span class="normal"><a href="#__codelineno-20-35">35</a></span>
+<span class="normal"><a href="#__codelineno-20-36">36</a></span>
+<span class="normal"><a href="#__codelineno-20-37">37</a></span>
+<span class="normal"><a href="#__codelineno-20-38">38</a></span>
+<span class="normal"><a href="#__codelineno-20-39">39</a></span>
+<span class="normal"><a href="#__codelineno-20-40">40</a></span>
+<span class="normal"><a href="#__codelineno-20-41">41</a></span>
+<span class="normal"><a href="#__codelineno-20-42">42</a></span>
+<span class="normal"><a href="#__codelineno-20-43">43</a></span>
+<span class="normal"><a href="#__codelineno-20-44">44</a></span>
+<span class="normal"><a href="#__codelineno-20-45">45</a></span>
+<span class="normal"><a href="#__codelineno-20-46">46</a></span>
+<span class="normal"><a href="#__codelineno-20-47">47</a></span>
+<span class="normal"><a href="#__codelineno-20-48">48</a></span>
+<span class="normal"><a href="#__codelineno-20-49">49</a></span>
+<span class="normal"><a href="#__codelineno-20-50">50</a></span>
+<span class="normal"><a href="#__codelineno-20-51">51</a></span>
+<span class="normal"><a href="#__codelineno-20-52">52</a></span>
+<span class="normal"><a href="#__codelineno-20-53">53</a></span>
+<span class="normal"><a href="#__codelineno-20-54">54</a></span>
+<span class="normal"><a href="#__codelineno-20-55">55</a></span>
+<span class="normal"><a href="#__codelineno-20-56">56</a></span>
+<span class="normal"><a href="#__codelineno-20-57">57</a></span>
+<span class="normal"><a href="#__codelineno-20-58">58</a></span>
+<span class="normal"><a href="#__codelineno-20-59">59</a></span>
+<span class="normal"><a href="#__codelineno-20-60">60</a></span>
+<span class="normal"><a href="#__codelineno-20-61">61</a></span>
+<span class="normal"><a href="#__codelineno-20-62">62</a></span>
+<span class="normal"><a href="#__codelineno-20-63">63</a></span>
+<span class="normal"><a href="#__codelineno-20-64">64</a></span>
+<span class="normal"><a href="#__codelineno-20-65">65</a></span>
+<span class="normal"><a href="#__codelineno-20-66">66</a></span>
+<span class="normal"><a href="#__codelineno-20-67">67</a></span>
+<span class="normal"><a href="#__codelineno-20-68">68</a></span>
+<span class="normal"><a href="#__codelineno-20-69">69</a></span>
+<span class="normal"><a href="#__codelineno-20-70">70</a></span>
+<span class="normal"><a href="#__codelineno-20-71">71</a></span>
+<span class="normal"><a href="#__codelineno-20-72">72</a></span>
+<span class="normal"><a href="#__codelineno-20-73">73</a></span>
+<span class="normal"><a href="#__codelineno-20-74">74</a></span>
+<span class="normal"><a href="#__codelineno-20-75">75</a></span>
+<span class="normal"><a href="#__codelineno-20-76">76</a></span>
+<span class="normal"><a href="#__codelineno-20-77">77</a></span>
+<span class="normal"><a href="#__codelineno-20-78">78</a></span>
+<span class="normal"><a href="#__codelineno-20-79">79</a></span>
+<span class="normal"><a href="#__codelineno-20-80">80</a></span>
+<span class="normal"><a href="#__codelineno-20-81">81</a></span>
+<span class="normal"><a href="#__codelineno-20-82">82</a></span>
+<span class="normal"><a href="#__codelineno-20-83">83</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a>
+<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="c1">#    sequential operation of a text file</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6"></a><span class="c1">#  this is a set of lines of the form login:pwd:uid:gid:infos:dir:shell</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="c1">#  each line is put into a dictionary in the form login =&gt; [uid,gid,infos,dir,shell]</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8"></a>
+<a id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="c1"># --------------------------------------------------------------------------</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">afficheInfos</span><span class="p">(</span><span class="n">dico</span><span class="p">,</span><span class="n">cle</span><span class="p">):</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11"></a>    <span class="c1">#  displays the value associated with key in the dico dictionary if it exists</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12"></a>    <span class="n">valeur</span><span class="o">=</span><span class="kc">None</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13"></a>    <span class="k">if</span> <span class="n">dico</span><span class="o">.</span><span class="n">has_key</span><span class="p">(</span><span class="n">cle</span><span class="p">):</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14"></a>        <span class="n">valeur</span><span class="o">=</span><span class="n">dico</span><span class="p">[</span><span class="n">cle</span><span class="p">]</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15"></a>    <span class="k">if</span> <span class="s1">&#39;list&#39;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">valeur</span><span class="p">)):</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16"></a>        <span class="nb">print</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">cle</span><span class="p">,</span><span class="s2">&quot;:&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">valeur</span><span class="p">))</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18"></a>        <span class="c1">#  key is not a dictionary key dico</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19"></a>        <span class="nb">print</span> <span class="s2">&quot;la cle [</span><span class="si">{0}</span><span class="s2">] n&#39;existe pas&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">cle</span><span class="p">)</span>           
+<a id="__codelineno-20-20" name="__codelineno-20-20"></a>
+<a id="__codelineno-20-21" name="__codelineno-20-21"></a>
+<a id="__codelineno-20-22" name="__codelineno-20-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">cutNewLineChar</span><span class="p">(</span><span class="n">ligne</span><span class="p">):</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23"></a>    <span class="c1">#  delete the end-of-line mark if it exists</span>
+<a id="__codelineno-20-24" name="__codelineno-20-24"></a>    <span class="n">l</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">ligne</span><span class="p">);</span>
+<a id="__codelineno-20-25" name="__codelineno-20-25"></a>    <span class="k">while</span><span class="p">(</span><span class="n">ligne</span><span class="p">[</span><span class="n">l</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">==</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="ow">or</span> <span class="n">ligne</span><span class="p">[</span><span class="n">l</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">==</span><span class="s2">&quot;</span><span class="se">\r</span><span class="s2">&quot;</span><span class="p">):</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26"></a>        <span class="n">l</span><span class="o">-=</span><span class="mi">1</span>
+<a id="__codelineno-20-27" name="__codelineno-20-27"></a>    <span class="k">return</span><span class="p">(</span><span class="n">ligne</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">l</span><span class="p">]);</span>
+<a id="__codelineno-20-28" name="__codelineno-20-28"></a>
+<a id="__codelineno-20-29" name="__codelineno-20-29"></a><span class="c1">#  set the file name</span>
+<a id="__codelineno-20-30" name="__codelineno-20-30"></a><span class="n">INFOS</span><span class="o">=</span><span class="s2">&quot;infos.txt&quot;</span>
+<a id="__codelineno-20-31" name="__codelineno-20-31"></a>
+<a id="__codelineno-20-32" name="__codelineno-20-32"></a><span class="c1">#  we open it in creation</span>
+<a id="__codelineno-20-33" name="__codelineno-20-33"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-20-34" name="__codelineno-20-34"></a>    <span class="n">fic</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">INFOS</span><span class="p">,</span><span class="s2">&quot;w&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-35" name="__codelineno-20-35"></a><span class="k">except</span><span class="p">:</span>
+<a id="__codelineno-20-36" name="__codelineno-20-36"></a>    <span class="nb">print</span> <span class="s2">&quot;Erreur d&#39;ouverture du fichier INFOS en écriture</span><span class="se">\n</span><span class="s2">&quot;</span>
+<a id="__codelineno-20-37" name="__codelineno-20-37"></a>    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+<a id="__codelineno-20-38" name="__codelineno-20-38"></a>
+<a id="__codelineno-20-39" name="__codelineno-20-39"></a><span class="c1">#    generate arbitrary content</span>
+<a id="__codelineno-20-40" name="__codelineno-20-40"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">101</span><span class="p">):</span>
+<a id="__codelineno-20-41" name="__codelineno-20-41"></a>    <span class="n">ligne</span><span class="o">=</span><span class="s2">&quot;login</span><span class="si">%s</span><span class="s2">:pwd</span><span class="si">%s</span><span class="s2">:uid</span><span class="si">%s</span><span class="s2">:gid</span><span class="si">%s</span><span class="s2">:infos</span><span class="si">%s</span><span class="s2">:dir</span><span class="si">%s</span><span class="s2">:shell</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-20-42" name="__codelineno-20-42"></a>    <span class="n">fic</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ligne</span><span class="o">+</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-43" name="__codelineno-20-43"></a>
+<a id="__codelineno-20-44" name="__codelineno-20-44"></a><span class="c1">#  close the file</span>
+<a id="__codelineno-20-45" name="__codelineno-20-45"></a><span class="n">fic</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-20-46" name="__codelineno-20-46"></a>
+<a id="__codelineno-20-47" name="__codelineno-20-47"></a><span class="c1">#  open it for reading</span>
+<a id="__codelineno-20-48" name="__codelineno-20-48"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-20-49" name="__codelineno-20-49"></a>    <span class="n">fic</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">INFOS</span><span class="p">,</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-50" name="__codelineno-20-50"></a><span class="k">except</span><span class="p">:</span>
+<a id="__codelineno-20-51" name="__codelineno-20-51"></a>    <span class="nb">print</span> <span class="s2">&quot;Erreur d&#39;ouverture du fichier INFOS en écriture</span><span class="se">\n</span><span class="s2">&quot;</span>
+<a id="__codelineno-20-52" name="__codelineno-20-52"></a>    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+<a id="__codelineno-20-53" name="__codelineno-20-53"></a>
+<a id="__codelineno-20-54" name="__codelineno-20-54"></a><span class="c1">#    empty dictionary at start</span>
+<a id="__codelineno-20-55" name="__codelineno-20-55"></a><span class="n">dico</span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-20-56" name="__codelineno-20-56"></a>
+<a id="__codelineno-20-57" name="__codelineno-20-57"></a><span class="c1">#  line reading  </span>
+<a id="__codelineno-20-58" name="__codelineno-20-58"></a><span class="n">ligne</span><span class="o">=</span><span class="n">fic</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>  
+<a id="__codelineno-20-59" name="__codelineno-20-59"></a><span class="k">while</span><span class="p">(</span><span class="n">ligne</span><span class="o">!=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+<a id="__codelineno-20-60" name="__codelineno-20-60"></a>    <span class="c1">#  remove the end-of-line character</span>
+<a id="__codelineno-20-61" name="__codelineno-20-61"></a>    <span class="n">ligne</span><span class="o">=</span><span class="n">cutNewLineChar</span><span class="p">(</span><span class="n">ligne</span><span class="p">)</span>
+<a id="__codelineno-20-62" name="__codelineno-20-62"></a>
+<a id="__codelineno-20-63" name="__codelineno-20-63"></a>    <span class="c1">#  put the line in a table</span>
+<a id="__codelineno-20-64" name="__codelineno-20-64"></a>    <span class="n">infos</span><span class="o">=</span><span class="n">ligne</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-65" name="__codelineno-20-65"></a>
+<a id="__codelineno-20-66" name="__codelineno-20-66"></a>    <span class="c1">#    retrieve login</span>
+<a id="__codelineno-20-67" name="__codelineno-20-67"></a>    <span class="n">login</span><span class="o">=</span><span class="n">infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-20-68" name="__codelineno-20-68"></a>
+<a id="__codelineno-20-69" name="__codelineno-20-69"></a>    <span class="c1">#  remove the first two elements [login,pwd]</span>
+<a id="__codelineno-20-70" name="__codelineno-20-70"></a>    <span class="n">infos</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">=</span><span class="p">[]</span>
+<a id="__codelineno-20-71" name="__codelineno-20-71"></a>
+<a id="__codelineno-20-72" name="__codelineno-20-72"></a>    <span class="c1">#    create a dictionary entry</span>
+<a id="__codelineno-20-73" name="__codelineno-20-73"></a>    <span class="n">dico</span><span class="p">[</span><span class="n">login</span><span class="p">]</span><span class="o">=</span><span class="n">infos</span>
+<a id="__codelineno-20-74" name="__codelineno-20-74"></a>
+<a id="__codelineno-20-75" name="__codelineno-20-75"></a>    <span class="c1">#  line reading  </span>
+<a id="__codelineno-20-76" name="__codelineno-20-76"></a>    <span class="n">ligne</span><span class="o">=</span><span class="n">fic</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>  
+<a id="__codelineno-20-77" name="__codelineno-20-77"></a>
+<a id="__codelineno-20-78" name="__codelineno-20-78"></a><span class="c1">#  close the file</span>
+<a id="__codelineno-20-79" name="__codelineno-20-79"></a><span class="n">fic</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-20-80" name="__codelineno-20-80"></a>
+<a id="__codelineno-20-81" name="__codelineno-20-81"></a><span class="c1">#  using the dictionary</span>
+<a id="__codelineno-20-82" name="__codelineno-20-82"></a><span class="n">afficheInfos</span><span class="p">(</span><span class="n">dico</span><span class="p">,</span><span class="s2">&quot;login10&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-83" name="__codelineno-20-83"></a><span class="n">afficheInfos</span><span class="p">(</span><span class="n">dico</span><span class="p">,</span><span class="s2">&quot;X&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第37行：用于在代码中途终止脚本。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>infos.txt 文件：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>login0:pwd0:uid0:gid0:infos0:dir0:shell0
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>login1:pwd1:uid1:gid1:infos1:dir1:shell1
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>login2:pwd2:uid2:gid2:infos2:dir2:shell2
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>...
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>login98:pwd98:uid98:gid98:infos98:dir98:shell98
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>login99:pwd99:uid99:gid99:infos99:dir99:shell99
+</code></pre></div>
+<p>屏幕输出：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a>[login10,uid10:gid10:infos10:dir10:shell10]
+<a id="__codelineno-22-2" name="__codelineno-22-2"></a>la cle [X] n&#39;existe pas
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        本教程由 <strong>Serge Tahé</strong> 编写，根据
+<em>知识共享 署名-非商业性使用-
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

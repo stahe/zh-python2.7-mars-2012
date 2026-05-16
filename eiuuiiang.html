@@ -1,0 +1,1574 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="通过示例学习Python 2.7">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/zh-python2.7-mars-2012/eiuuiiang.html">
+      
+      
+        <link rel="prev" href="ingongiani---huieiiuan.html">
+      
+      
+        <link rel="next" href="ihang.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>5. 类与对象 - 通过示例学习Python 2.7</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "通过示例学习Python 2.7";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-header__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            通过示例学习Python 2.7
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. 类与对象
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-nav__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    通过示例学习Python 2.7
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欢迎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ianan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 前言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nhuang-python-iehii.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 安装 Python 解释器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihuhihi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---huieiiuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 应用练习 – [税费计算]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 类与对象
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="eiuuiiang.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. 一个对象类
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Person 类
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. 带有构造函数的 Person 类
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. 在构造函数中包含有效性检查的Person类
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. 添加一个充当第二个构造函数的方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. 一个 Person 对象的列表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. 创建一个从 Person 类派生的类
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. 创建一个从 Person 类派生的第二个类
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 异常
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enengiaouuiuieoueianheng.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 分层架构与基于接口的编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---huieiiuan-aiongenengiaou-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 应用练习 – [税费计算] 采用分层架构 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hiong-mysql-huuuuaniiong.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 使用 MySQL 数据库管理系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mysql-iani-huieiiuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. MySQL 练习 [税费计算]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-anguoanhu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Python 网络函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-honge-web-uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Python 中的 Web 服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-huieiiuan-u-web-uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 练习 [税费计算] 与 Web 服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hui-xml-enang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 处理 XML 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-huieiiuan-u-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 练习 [税费计算] 与 XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading382742423505"></a></p>
+<h1 id="5">5. <span style="color: #365f91">类与对象</span></h1>
+<p>类是创建<strong>对象的</strong>模板。对象被称为类的<strong>实例</strong>。</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B50000017D94275938.png" width="127" height="267" style="display:inline-block; margin:4px;width:3.35cm;height:7.052cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B50000017D94275938.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p><a id="refheading382762423505"></a></p>
+<h2 id="51">5.1. <span style="color: #4f81bd">一个对象类</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_01)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Objet</span><span class="p">:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;une classe Objet vide&quot;&quot;&quot;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="c1">#   any variable can have attributes by construction</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="n">obj1</span><span class="o">=</span><span class="n">Objet</span><span class="p">()</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="n">obj1</span><span class="o">.</span><span class="n">attr1</span><span class="o">=</span><span class="s2">&quot;un&quot;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="n">obj1</span><span class="o">.</span><span class="n">attr2</span><span class="o">=</span><span class="mi">100</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="c1">#  displays the</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="nb">print</span> <span class="s2">&quot;objet1=[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">attr1</span><span class="p">,</span><span class="n">obj1</span><span class="o">.</span><span class="n">attr2</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="c1">#   modify object</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="n">obj1</span><span class="o">.</span><span class="n">attr2</span><span class="o">+=</span><span class="mi">100</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="c1">#  displays the</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="nb">print</span> <span class="s2">&quot;objet1=[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">attr1</span><span class="p">,</span><span class="n">obj1</span><span class="o">.</span><span class="n">attr2</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="c1">#   assigns object1 reference to object2</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="n">obj2</span><span class="o">=</span><span class="n">obj1</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="c1">#   modify obj2</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="n">obj2</span><span class="o">.</span><span class="n">attr2</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="c1">#   displays both objects</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="nb">print</span> <span class="s2">&quot;objet1=[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">attr1</span><span class="p">,</span><span class="n">obj1</span><span class="o">.</span><span class="n">attr2</span><span class="p">)</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="nb">print</span> <span class="s2">&quot;objet2=[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">attr1</span><span class="p">,</span><span class="n">obj2</span><span class="o">.</span><span class="n">attr2</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 4 行：另一种形式的注释。以三个 &quot;&quot;&quot; 开头，可跨多行；</li>
+<li>第3-4行：一个空对象类；</li>
+<li>第7行：Object类的实例化；</li>
+<li>第17行：引用复制。变量<em>obj1</em>和obj2是指向同一个对象的两个指针（引用）。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>objet1=[un,100]
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>objet1=[un,200]
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>objet1=[un,0]
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>objet2=[un,0]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382782423505"></a></p>
+<h2 id="52-person">5.2. <span style="color: #4f81bd">Person 类</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_02)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>    <span class="c1">#    class attributes</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>    <span class="c1">#    undeclared - can be created dynamically</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>    <span class="c1">#    method</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">identite</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>        <span class="c1">#    a priori, uses non-existent attributes</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>        <span class="k">return</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">,</span><span class="si">{2}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="c1">#    ---------------------------------- main</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="c1">#  attributes are public and can be created dynamically</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="n">p</span><span class="o">=</span><span class="n">Personne</span><span class="p">()</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="n">p</span><span class="o">.</span><span class="n">prenom</span><span class="o">=</span><span class="s2">&quot;Paul&quot;</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="n">p</span><span class="o">.</span><span class="n">nom</span><span class="o">=</span><span class="s2">&quot;Langevin&quot;</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="n">p</span><span class="o">.</span><span class="n">age</span><span class="o">=</span><span class="mi">48</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="c1">#    method call</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">identite</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 3-10 行：包含方法的类；</li>
+<li>第8行：类中的每个方法都必须将<em><code>self</code></em>对象（指当前对象）作为其第一个参数。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>personne=[Paul,Langevin,48]
+</code></pre></div>
+<p><a id="refheading382802423505"></a></p>
+<h2 id="53-person">5.3. <span style="color: #4f81bd">带有构造函数的 Person 类</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_03)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>    <span class="c1">#   manufacturer</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="p">,</span><span class="n">nom</span><span class="p">,</span><span class="n">age</span><span class="p">):</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="o">=</span><span class="n">prenom</span><span class="p">;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="o">=</span><span class="n">nom</span><span class="p">;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">=</span><span class="n">age</span><span class="p">;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>    <span class="c1">#   method</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">identite</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a>        <span class="c1">#   a priori, uses non-existent attributes</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a>        <span class="k">return</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">,</span><span class="si">{2}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a><span class="c1">#   ---------------------------------- main</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="c1">#   a Person object</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="n">p</span><span class="o">=</span><span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;Paul&quot;</span><span class="p">,</span><span class="s2">&quot;Langevin&quot;</span><span class="p">,</span><span class="mi">48</span><span class="p">)</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a><span class="c1">#   method call</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">identite</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 6 行：类的构造函数名为 <strong>__init__</strong>。与其他方法一样，其第一个参数是 <strong>self；</strong></li>
+<li>第 18 行：使用类构造函数创建了一个 <em>Person</em> 对象。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>personne=[Paul,Langevin,48]
+</code></pre></div>
+<p><a id="refheading382822423505"></a></p>
+<h2 id="54-person">5.4. <span style="color: #4f81bd">在构造函数中包含有效性检查的Person类</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_04)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span>
+<span class="normal"><a href="#__codelineno-6-37">37</a></span>
+<span class="normal"><a href="#__codelineno-6-38">38</a></span>
+<span class="normal"><a href="#__codelineno-6-39">39</a></span>
+<span class="normal"><a href="#__codelineno-6-40">40</a></span>
+<span class="normal"><a href="#__codelineno-6-41">41</a></span>
+<span class="normal"><a href="#__codelineno-6-42">42</a></span>
+<span class="normal"><a href="#__codelineno-6-43">43</a></span>
+<span class="normal"><a href="#__codelineno-6-44">44</a></span>
+<span class="normal"><a href="#__codelineno-6-45">45</a></span>
+<span class="normal"><a href="#__codelineno-6-46">46</a></span>
+<span class="normal"><a href="#__codelineno-6-47">47</a></span>
+<span class="normal"><a href="#__codelineno-6-48">48</a></span>
+<span class="normal"><a href="#__codelineno-6-49">49</a></span>
+<span class="normal"><a href="#__codelineno-6-50">50</a></span>
+<span class="normal"><a href="#__codelineno-6-51">51</a></span>
+<span class="normal"><a href="#__codelineno-6-52">52</a></span>
+<span class="normal"><a href="#__codelineno-6-53">53</a></span>
+<span class="normal"><a href="#__codelineno-6-54">54</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="c1"># -------------------</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="c1">#    a proprietary exception class</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>    <span class="k">pass</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>    <span class="c1">#    manufacturer</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">nom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">age</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>         <span class="c1">#  first name must be non-empty</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>        <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(\S+)\s*$&quot;</span><span class="p">,</span><span class="n">prenom</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>            <span class="k">raise</span> <span class="n">MyError</span><span class="p">(</span><span class="s2">&quot;Le prenom ne peut etre vide&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="o">=</span><span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a>        <span class="c1">#  name must be non-empty</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a>        <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(\S+)\s*$&quot;</span><span class="p">,</span><span class="n">nom</span><span class="p">)</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a>            <span class="k">raise</span> <span class="n">MyError</span><span class="p">(</span><span class="s2">&quot;Le nom ne peut etre vide&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="o">=</span><span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a>        <span class="c1">#  age must be valid</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a>        <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(\d+)\s*$&quot;</span><span class="p">,</span><span class="nb">str</span><span class="p">(</span><span class="n">age</span><span class="p">))</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a>            <span class="k">raise</span> <span class="n">MyError</span><span class="p">(</span><span class="s2">&quot;l&#39;age doit etre un entier positif&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">=</span><span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a>
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a>        <span class="k">return</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">,</span><span class="si">{2}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a>
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="c1">#    ---------------------------------- main</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37"></a><span class="c1">#    a Person object</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39"></a>    <span class="n">p</span><span class="o">=</span><span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;  Paul  &quot;</span><span class="p">,</span><span class="s2">&quot;  Langevin  &quot;</span><span class="p">,</span><span class="mi">48</span><span class="p">)</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40"></a>    <span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41"></a><span class="k">except</span> <span class="n">MyError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43"></a><span class="c1">#    another object Nobody</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-45" name="__codelineno-6-45"></a>    <span class="n">p</span><span class="o">=</span><span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;  xx  &quot;</span><span class="p">,</span><span class="s2">&quot;  yy  &quot;</span><span class="p">,</span><span class="s2">&quot;  zz&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46"></a>    <span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47"></a><span class="k">except</span> <span class="n">MyError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-6-48" name="__codelineno-6-48"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+<a id="__codelineno-6-49" name="__codelineno-6-49"></a><span class="c1">#    another person</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51"></a>    <span class="n">p</span><span class="o">=</span><span class="n">Personne</span><span class="p">()</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52"></a>    <span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53"></a><span class="k">except</span> <span class="n">MyError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 7-8 行：一个从 Exception 类派生的 <em>MyError</em> 类。它并未为后者添加任何功能，仅用于提供自定义异常；</li>
+<li>第 13 行：构造函数的参数具有默认值。因此，操作 <em>p = Person()</em> 等同于 <em>p = Person(&quot;x&quot;, &quot;x&quot;, 0);</em></li>
+<li>第 15–19 行：检查 <em>first_name</em> 参数。该参数不能为空。若为空，则抛出 <em>MyError</em> 异常并附带错误信息；</li>
+<li>第 21–25 行：last_name 参数的检查同上；</li>
+<li>第 27–31 行：年龄验证；</li>
+<li>第 33–34 行：<em>__str__</em> 函数取代了之前名为 <em>identite</em> 的方法；</li>
+<li>第 38–42 行：实例化 Person 对象并显示其身份信息；</li>
+<li>第 39 行：实例化；</li>
+<li>第 40 行：显示。该操作需要将人 <em>p</em> 作为字符串显示。如果该方法存在，Python 解释器会自动调用 <em>p.__str__()</em> 方法。该方法的作用与 Java 或 .NET 语言中的 <em>toString()</em> 方法相同；</li>
+<li>第 41–42 行：处理可能抛出的 <em>MyError</em> 异常，并显示与该异常相关的错误信息；</li>
+<li>第 44–48 行：与上述操作相同，但针对使用错误参数创建的第二个 Person 实例；</li>
+<li>第 50–54 行：与上述情况相同，针对使用默认参数实例化的第三个 Person 对象。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span>
+<span class="normal"><a href="#__codelineno-7-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>personne=[Paul,Langevin,48]
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>l&#39;age doit etre un entier positif
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>personne=[x,x,0]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382842423505"></a></p>
+<h2 id="55">5.5. <span style="color: #4f81bd">添加一个充当第二个构造函数的方法</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_05)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span>
+<span class="normal"><a href="#__codelineno-8-21">21</a></span>
+<span class="normal"><a href="#__codelineno-8-22">22</a></span>
+<span class="normal"><a href="#__codelineno-8-23">23</a></span>
+<span class="normal"><a href="#__codelineno-8-24">24</a></span>
+<span class="normal"><a href="#__codelineno-8-25">25</a></span>
+<span class="normal"><a href="#__codelineno-8-26">26</a></span>
+<span class="normal"><a href="#__codelineno-8-27">27</a></span>
+<span class="normal"><a href="#__codelineno-8-28">28</a></span>
+<span class="normal"><a href="#__codelineno-8-29">29</a></span>
+<span class="normal"><a href="#__codelineno-8-30">30</a></span>
+<span class="normal"><a href="#__codelineno-8-31">31</a></span>
+<span class="normal"><a href="#__codelineno-8-32">32</a></span>
+<span class="normal"><a href="#__codelineno-8-33">33</a></span>
+<span class="normal"><a href="#__codelineno-8-34">34</a></span>
+<span class="normal"><a href="#__codelineno-8-35">35</a></span>
+<span class="normal"><a href="#__codelineno-8-36">36</a></span>
+<span class="normal"><a href="#__codelineno-8-37">37</a></span>
+<span class="normal"><a href="#__codelineno-8-38">38</a></span>
+<span class="normal"><a href="#__codelineno-8-39">39</a></span>
+<span class="normal"><a href="#__codelineno-8-40">40</a></span>
+<span class="normal"><a href="#__codelineno-8-41">41</a></span>
+<span class="normal"><a href="#__codelineno-8-42">42</a></span>
+<span class="normal"><a href="#__codelineno-8-43">43</a></span>
+<span class="normal"><a href="#__codelineno-8-44">44</a></span>
+<span class="normal"><a href="#__codelineno-8-45">45</a></span>
+<span class="normal"><a href="#__codelineno-8-46">46</a></span>
+<span class="normal"><a href="#__codelineno-8-47">47</a></span>
+<span class="normal"><a href="#__codelineno-8-48">48</a></span>
+<span class="normal"><a href="#__codelineno-8-49">49</a></span>
+<span class="normal"><a href="#__codelineno-8-50">50</a></span>
+<span class="normal"><a href="#__codelineno-8-51">51</a></span>
+<span class="normal"><a href="#__codelineno-8-52">52</a></span>
+<span class="normal"><a href="#__codelineno-8-53">53</a></span>
+<span class="normal"><a href="#__codelineno-8-54">54</a></span>
+<span class="normal"><a href="#__codelineno-8-55">55</a></span>
+<span class="normal"><a href="#__codelineno-8-56">56</a></span>
+<span class="normal"><a href="#__codelineno-8-57">57</a></span>
+<span class="normal"><a href="#__codelineno-8-58">58</a></span>
+<span class="normal"><a href="#__codelineno-8-59">59</a></span>
+<span class="normal"><a href="#__codelineno-8-60">60</a></span>
+<span class="normal"><a href="#__codelineno-8-61">61</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="c1"># -------------------</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="c1">#    a proprietary exception class</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>    <span class="k">pass</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a>    <span class="c1">#    class attributes</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>    <span class="c1">#    undeclared - can be created dynamically</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a>    <span class="c1">#    manufacturer</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">nom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">age</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a>         <span class="c1">#  first name must be non-empty</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a>        <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(\S+)\s*$&quot;</span><span class="p">,</span><span class="n">prenom</span><span class="p">)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a>            <span class="k">raise</span> <span class="n">MyError</span><span class="p">(</span><span class="s2">&quot;Le prenom ne peut etre vide&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="o">=</span><span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a>        <span class="c1">#  name must be non-empty</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a>        <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(\S+)\s*$&quot;</span><span class="p">,</span><span class="n">nom</span><span class="p">)</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a>            <span class="k">raise</span> <span class="n">MyError</span><span class="p">(</span><span class="s2">&quot;Le nom ne peut etre vide&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="o">=</span><span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a>            <span class="c1">#  age must be valid</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29"></a>        <span class="n">match</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^\s*(\d+)\s*$&quot;</span><span class="p">,</span><span class="nb">str</span><span class="p">(</span><span class="n">age</span><span class="p">))</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31"></a>            <span class="k">raise</span> <span class="n">MyError</span><span class="p">(</span><span class="s2">&quot;l&#39;age doit etre un entier positif&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-8-33" name="__codelineno-8-33"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">=</span><span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-8-34" name="__codelineno-8-34"></a>
+<a id="__codelineno-8-35" name="__codelineno-8-35"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">initWithPersonne</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">p</span><span class="p">):</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36"></a>        <span class="c1">#  initializes the current object with a person p</span>
+<a id="__codelineno-8-37" name="__codelineno-8-37"></a>        <span class="bp">self</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-8-38" name="__codelineno-8-38"></a>
+<a id="__codelineno-8-39" name="__codelineno-8-39"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-40" name="__codelineno-8-40"></a>        <span class="k">return</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">,</span><span class="si">{2}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-8-41" name="__codelineno-8-41"></a>
+<a id="__codelineno-8-42" name="__codelineno-8-42"></a><span class="c1">#    ---------------------------------- main</span>
+<a id="__codelineno-8-43" name="__codelineno-8-43"></a><span class="c1">#    a Person object</span>
+<a id="__codelineno-8-44" name="__codelineno-8-44"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-45" name="__codelineno-8-45"></a>    <span class="n">p0</span><span class="o">=</span><span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;  Paul  &quot;</span><span class="p">,</span><span class="s2">&quot;  Langevin  &quot;</span><span class="p">,</span><span class="mi">48</span><span class="p">)</span>
+<a id="__codelineno-8-46" name="__codelineno-8-46"></a>    <span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p0</span><span class="p">)</span>
+<a id="__codelineno-8-47" name="__codelineno-8-47"></a><span class="k">except</span> <span class="n">MyError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-8-48" name="__codelineno-8-48"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+<a id="__codelineno-8-49" name="__codelineno-8-49"></a><span class="c1">#    another object Nobody</span>
+<a id="__codelineno-8-50" name="__codelineno-8-50"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-51" name="__codelineno-8-51"></a>    <span class="n">p1</span><span class="o">=</span><span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;  xx  &quot;</span><span class="p">,</span><span class="s2">&quot;  yy  &quot;</span><span class="p">,</span><span class="s2">&quot;  zz&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-52" name="__codelineno-8-52"></a>    <span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p1</span><span class="p">)</span>
+<a id="__codelineno-8-53" name="__codelineno-8-53"></a><span class="k">except</span> <span class="n">MyError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-8-54" name="__codelineno-8-54"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+<a id="__codelineno-8-55" name="__codelineno-8-55"></a><span class="c1">#    another person</span>
+<a id="__codelineno-8-56" name="__codelineno-8-56"></a><span class="n">p2</span><span class="o">=</span><span class="n">Personne</span><span class="p">()</span>
+<a id="__codelineno-8-57" name="__codelineno-8-57"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-58" name="__codelineno-8-58"></a>    <span class="n">p2</span><span class="o">.</span><span class="n">initWithPersonne</span><span class="p">(</span><span class="n">p0</span><span class="p">)</span>
+<a id="__codelineno-8-59" name="__codelineno-8-59"></a>    <span class="nb">print</span> <span class="s2">&quot;personne=</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span>
+<a id="__codelineno-8-60" name="__codelineno-8-60"></a><span class="k">except</span> <span class="n">MyError</span><span class="p">,</span> <span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-8-61" name="__codelineno-8-61"></a>    <span class="nb">print</span> <span class="n">erreur</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>与之前的脚本相比，区别在于第35至37行。我们添加了 <em>initWithPerson</em> 方法<em>。</em>该方法会调用 <em>__init__</em> 构造函数。与类型化语言不同，这里无法通过参数或返回值的性质来区分同名方法。因此，无法定义多个构造函数来根据不同的参数（在本例中是 <em>Person</em> 类型的对象）创建对象。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>personne=[Paul,Langevin,48]
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>l&#39;age doit etre un entier positif
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>personne=[Paul,Langevin,48]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading382862423505"></a></p>
+<h2 id="56-person">5.6. <span style="color: #4f81bd">一个 Person 对象的列表</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_06)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c1">#   -*- coding=utf-8 -*-</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>    <span class="o">...</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="c1">#   ---------------------------------- main</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="c1">#   create a list of person objects</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="n">groupe</span><span class="o">=</span><span class="p">[</span><span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;Paul&quot;</span><span class="p">,</span><span class="s2">&quot;Langevin&quot;</span><span class="p">,</span><span class="mi">48</span><span class="p">),</span> <span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;Sylvie&quot;</span><span class="p">,</span><span class="s2">&quot;Lefur&quot;</span><span class="p">,</span><span class="mi">70</span><span class="p">)]</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="c1">#  identity of these persons</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">groupe</span><span class="p">)):</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a>  <span class="nb">print</span> <span class="s2">&quot;groupe[</span><span class="si">{0}</span><span class="s2">]=</span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">groupe</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第3-5行：已描述的<em>Person</em>类</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>groupe[0]=[Paul,Langevin,48]
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>groupe[1]=[Sylvie,Lefur,70]
+</code></pre></div>
+<p><a id="refheading382882423505"></a></p>
+<h2 id="57-person">5.7. <span style="color: #4f81bd">创建一个从 Person 类派生的类</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_07)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-12-10">10</a></span>
+<span class="normal"><a href="#__codelineno-12-11">11</a></span>
+<span class="normal"><a href="#__codelineno-12-12">12</a></span>
+<span class="normal"><a href="#__codelineno-12-13">13</a></span>
+<span class="normal"><a href="#__codelineno-12-14">14</a></span>
+<span class="normal"><a href="#__codelineno-12-15">15</a></span>
+<span class="normal"><a href="#__codelineno-12-16">16</a></span>
+<span class="normal"><a href="#__codelineno-12-17">17</a></span>
+<span class="normal"><a href="#__codelineno-12-18">18</a></span>
+<span class="normal"><a href="#__codelineno-12-19">19</a></span>
+<span class="normal"><a href="#__codelineno-12-20">20</a></span>
+<span class="normal"><a href="#__codelineno-12-21">21</a></span>
+<span class="normal"><a href="#__codelineno-12-22">22</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a>    <span class="o">...</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Enseignant</span><span class="p">(</span><span class="n">Personne</span><span class="p">):</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">nom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">age</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">discipline</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">):</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10"></a>        <span class="n">Personne</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="p">,</span><span class="n">nom</span><span class="p">,</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">discipline</span><span class="o">=</span><span class="n">discipline</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12"></a>
+<a id="__codelineno-12-13" name="__codelineno-12-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14"></a>        <span class="k">return</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">,</span><span class="si">{2}</span><span class="s2">,</span><span class="si">{3}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">discipline</span><span class="p">)</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15"></a>
+<a id="__codelineno-12-16" name="__codelineno-12-16"></a>
+<a id="__codelineno-12-17" name="__codelineno-12-17"></a><span class="c1">#    ---------------------------------- main</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18"></a><span class="c1">#  create a list of Personne objects and derivatives</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19"></a><span class="n">groupe</span><span class="o">=</span><span class="p">[</span><span class="n">Enseignant</span><span class="p">(</span><span class="s2">&quot;Paul&quot;</span><span class="p">,</span><span class="s2">&quot;Langevin&quot;</span><span class="p">,</span><span class="mi">48</span><span class="p">,</span><span class="s2">&quot;anglais&quot;</span><span class="p">),</span> <span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;Sylvie&quot;</span><span class="p">,</span><span class="s2">&quot;Lefur&quot;</span><span class="p">,</span><span class="mi">70</span><span class="p">)]</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20"></a><span class="c1">#  identity of these persons</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">groupe</span><span class="p">)):</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22"></a>  <span class="nb">print</span> <span class="s2">&quot;groupe[</span><span class="si">{0}</span><span class="s2">]=</span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">groupe</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第5-6行：<em>Person</em>类已定义；</li>
+<li>第 8 行：声明 Teacher 类为 Person 类的子类<em>；</em></li>
+<li>第 10 行：派生类 <em>Teacher</em> 的构造函数必须调用父类 <em>Person</em> 的构造函数；</li>
+<li>第 21-22 行：为了显示 group[i]，解释器使用了方法 <em>group[i].__str__()</em>。所使用的 <em>__str__()</em> 方法是 <em>group[i]</em> 的实际类的该方法<em>，</em>如下所示。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>groupe[0]=[Paul,Langevin,48,anglais]
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>groupe[1]=[Sylvie,Lefur,70]
+</code></pre></div>
+<p><a id="refheading382902423505"></a></p>
+<h2 id="58-person">5.8. <span style="color: #4f81bd">创建一个从 Person 类派生的第二个类</span></h2>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (classes_08)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span>
+<span class="normal"><a href="#__codelineno-14-11">11</a></span>
+<span class="normal"><a href="#__codelineno-14-12">12</a></span>
+<span class="normal"><a href="#__codelineno-14-13">13</a></span>
+<span class="normal"><a href="#__codelineno-14-14">14</a></span>
+<span class="normal"><a href="#__codelineno-14-15">15</a></span>
+<span class="normal"><a href="#__codelineno-14-16">16</a></span>
+<span class="normal"><a href="#__codelineno-14-17">17</a></span>
+<span class="normal"><a href="#__codelineno-14-18">18</a></span>
+<span class="normal"><a href="#__codelineno-14-19">19</a></span>
+<span class="normal"><a href="#__codelineno-14-20">20</a></span>
+<span class="normal"><a href="#__codelineno-14-21">21</a></span>
+<span class="normal"><a href="#__codelineno-14-22">22</a></span>
+<span class="normal"><a href="#__codelineno-14-23">23</a></span>
+<span class="normal"><a href="#__codelineno-14-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Personne</span><span class="p">:</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a>    <span class="o">...</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Enseignant</span><span class="p">(</span><span class="n">Personne</span><span class="p">):</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a>    <span class="o">...</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Etudiant</span><span class="p">(</span><span class="n">Personne</span><span class="p">):</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">nom</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="n">age</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">formation</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">):</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13"></a>        <span class="n">Personne</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prenom</span><span class="p">,</span><span class="n">nom</span><span class="p">,</span><span class="n">age</span><span class="p">)</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">formation</span><span class="o">=</span><span class="n">formation</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15"></a>
+<a id="__codelineno-14-16" name="__codelineno-14-16"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17"></a>        <span class="k">return</span> <span class="s2">&quot;[</span><span class="si">{0}</span><span class="s2">,</span><span class="si">{1}</span><span class="s2">,</span><span class="si">{2}</span><span class="s2">,</span><span class="si">{3}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prenom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">formation</span><span class="p">)</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18"></a>
+<a id="__codelineno-14-19" name="__codelineno-14-19"></a><span class="c1">#    ---------------------------------- main</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20"></a><span class="c1">#  create a list of Personne objects and derivatives</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21"></a><span class="n">groupe</span><span class="o">=</span><span class="p">[</span><span class="n">Enseignant</span><span class="p">(</span><span class="s2">&quot;Paul&quot;</span><span class="p">,</span><span class="s2">&quot;Langevin&quot;</span><span class="p">,</span><span class="mi">48</span><span class="p">,</span><span class="s2">&quot;anglais&quot;</span><span class="p">),</span> <span class="n">Personne</span><span class="p">(</span><span class="s2">&quot;Sylvie&quot;</span><span class="p">,</span><span class="s2">&quot;Lefur&quot;</span><span class="p">,</span><span class="mi">70</span><span class="p">),</span> <span class="n">Etudiant</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Boer&quot;</span><span class="p">,</span><span class="mi">22</span><span class="p">,</span><span class="s2">&quot;iup2 qualite&quot;</span><span class="p">)]</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22"></a><span class="c1">#  identity of these persons</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">groupe</span><span class="p">)):</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24"></a>  <span class="nb">print</span> <span class="s2">&quot;groupe[</span><span class="si">{0}</span><span class="s2">]=</span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">groupe</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>此脚本与前一个类似。</li>
+</ul>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">结果</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>groupe[0]=[Paul,Langevin,48,anglais]
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>groupe[1]=[Sylvie,Lefur,70]
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>groupe[2]=[Steve,Boer,22,iup2 qualite]
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        本教程由 <strong>Serge Tahé</strong> 编写，根据
+<em>知识共享 署名-非商业性使用-
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1510 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="通过示例学习Python 2.7">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/zh-python2.7-mars-2012/enengiaouuiuieoueianheng.html">
+      
+      
+        <link rel="prev" href="ihang.html">
+      
+      
+        <link rel="next" href="ingongiani---huieiiuan-aiongenengiaou-.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. 分层架构与基于接口的编程 - 通过示例学习Python 2.7</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "通过示例学习Python 2.7";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-header__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            通过示例学习Python 2.7
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. 分层架构与基于接口的编程
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-nav__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    通过示例学习Python 2.7
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欢迎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ianan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 前言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nhuang-python-iehii.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 安装 Python 解释器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihuhihi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---huieiiuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 应用练习 – [税费计算]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="eiuuiiang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 异常
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 分层架构与基于接口的编程
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="enengiaouuiuieoueianheng.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 分层架构与基于接口的编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. 简介
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. 应用程序的实体
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-dao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. [dao] 层
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. [业务]层
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. [控制台] 层
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---huieiiuan-aiongenengiaou-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 应用练习 – [税费计算] 采用分层架构 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hiong-mysql-huuuuaniiong.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 使用 MySQL 数据库管理系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mysql-iani-huieiiuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. MySQL 练习 [税费计算]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-anguoanhu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Python 网络函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-honge-web-uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Python 中的 Web 服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-huieiiuan-u-web-uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 练习 [税费计算] 与 Web 服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hui-xml-enang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 处理 XML 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-huieiiuan-u-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 练习 [税费计算] 与 XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading408941886864318"></a></p>
+<h1 id="7">7. <span style="color: #365f91">分层架构与基于接口的编程</span></h1>
+<p><a id="refheading408961886864318"></a></p>
+<h2 id="71">7.1. <span style="color: #4f81bd">简介</span></h2>
+<p>我们计划编写一个应用程序，用于显示初中生的成绩。该应用程序将采用多层架构：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000569000001177786E7B8.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.625cm;" class="odt-zoomable" data-zoom-src="images/1000000000000569000001177786E7B8.png" /></td></tr></table>
+
+<ul>
+<li>[<strong>展示</strong>]层是与应用程序用户进行交互的层。</li>
+<li>[<strong>业务</strong>逻辑]层负责实现应用程序的业务规则，例如计算工资或生成发票。该层通过[展示]层获取用户数据，并通过[DAO]层从数据库管理系统（DBMS）获取数据。</li>
+<li>[<strong>DAO</strong>]（数据访问对象）层负责管理对数据库管理系统中数据的访问。</li>
+</ul>
+<p>我们将通过一个简单的控制台应用程序来说明这种架构：</p>
+<ul>
+<li>该应用将不使用数据库，</li>
+<li>[DAO] 层将管理 <em>Student</em>、<em>Class</em>、<em>Subject</em> 和 <em>Grade</em> 实体以处理学生成绩，</li>
+<li>[业务逻辑]层将根据特定学生的成绩计算各项指标，</li>
+<li>[展示]层将是一个控制台应用程序，用于显示由[业务]层计算出的结果。</li>
+</ul>
+<p>该应用程序的 Visual Studio 项目结构如下：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B600000080FC6A7E5F.png" width="127" height="90" style="display:inline-block; margin:4px;width:3.371cm;height:2.371cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B600000080FC6A7E5F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p><a id="refheading408981886864318"></a></p>
+<h2 id="72">7.2. <span style="color: #4f81bd">应用程序的实体</span></h2>
+<p>实体即对象。在此，我们将为每个实体分别创建四个类：<em>Student</em>、<em>Class</em>、<em>Subject</em> 和 <em>Grade</em>。</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010F000000C28EB4D827.png" width="136" height="97" style="display:inline-block; margin:4px;width:3.586cm;height:2.566cm;" class="odt-zoomable" data-zoom-src="images/100000000000010F000000C28EB4D827.png" /></td></tr></table>
+
+<p>[entities.py] 文件包含四个类。</p>
+<p>[Class] 类表示一个初中班级：</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Classe<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># constructeur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>nom<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on mémorise les paramètres</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>nom<span style="color:#008080">=</span>nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Classe[{0},{1}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>nom<span style="color:#008080">)</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>第 3–6 行：类由 <em>ID</em>（第 5 行）<em>和名称</em>（第 6 行）定义；</li>
+<li>第 9–10 行：用于显示类的函数。</li>
+</ul>
+<p>[Subject] 类如下所示：</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Matiere<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># constructeur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>nom<span style="color:#008080">,</span>coefficient<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on mémorise les paramètres</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>nom<span style="color:#008080">=</span>nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>coefficient<span style="color:#008080">=</span>coefficient</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Matiere[{0},{1},{2}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>nom<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>coefficient<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+</code></pre></div>
+
+<ul>
+<li>第3-7行：一个科目由其ID（第5行）、名称（第6行）和权重（第7行）定义；</li>
+<li>第10-11行：显示该科目的方法。</li>
+</ul>
+<p>[Student] 类如下所示：</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Eleve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># constructeur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>nom<span style="color:#008080">,</span>prenom<span style="color:#008080">,</span>classe<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on mémorise les paramètres</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>nom<span style="color:#008080">=</span>nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>prenom<span style="color:#008080">=</span>prenom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>classe<span style="color:#008080">=</span>classe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Eleve[{0},{1},{2},{3}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>prenom<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>nom<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>classe<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+<li>第 3–8 行：学生由其 ID（第 5 行）、姓氏（第 6 行）、名字（第 7 行）和班级（第 8 行）来描述。最后一个参数是对 [Class] 对象的引用；</li>
+<li>第 11–12 行：用于显示学生信息的方法。</li>
+</ul>
+<p>[Grade] 类的定义如下：</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Note<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># constructeur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>id<span style="color:#008080">,</span>valeur<span style="color:#008080">,</span>eleve<span style="color:#008080">,</span>matiere<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on mémorise les paramètres</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>id<span style="color:#008080">=</span>id</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>valeur<span style="color:#008080">=</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">=</span>eleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>matiere<span style="color:#008080">=</span>matiere</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Note[{0},{1},{2},{3}]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>id<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>valeur<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">,</span>self<span style="color:#0000ff">.</span>matiere<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+</code></pre></div>
+
+<ul>
+<li>第 3-8 行：一个 [Grade] 对象由其 ID（第 5 行）、成绩值（第 6 行）、获得该成绩的学生引用（第 7 行）以及该成绩所属的科目引用（第 8 行）来定义；</li>
+<li>第 11-12 行：显示 [Note] 对象的方法。
+<a id="refheading409001886864318"></a></li>
+</ul>
+<h2 id="73-dao">7.3. <span style="color: #4f81bd">[dao] 层</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000591000001203279ADFA.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.637cm;" class="odt-zoomable" data-zoom-src="images/1000000000000591000001203279ADFA.png" /></td></tr></table>
+
+<p>[dao]层将向[business]层提供以下接口：</p>
+<ul>
+<li><em>getClasses</em> 返回初中班级的列表；</li>
+<li><em>getMatieres</em> 返回学科列表；</li>
+<li><em>getStudents</em> 返回学生列表；</li>
+<li><em>getGrades</em> 返回成绩列表。</li>
+</ul>
+<p>[业务]层仅使用这些方法。它无需了解这些方法的具体实现方式。因此，这些数据可以来自各种来源（硬编码值、数据库、文本文件等），而不会影响[业务]层。这被称为<strong>基于接口的编程</strong>。</p>
+<p>[Dao] 类通过以下方式实现该接口：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#__codelineno-0-52">52</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1">#    import entity module</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">entites</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dao</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>    <span class="c1">#    manufacturer</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="c1">#  classes are instantiated</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="n">classe1</span><span class="o">=</span><span class="n">Classe</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">&quot;classe1&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="n">classe2</span><span class="o">=</span><span class="n">Classe</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s2">&quot;classe2&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">classe1</span><span class="p">,</span><span class="n">classe2</span><span class="p">]</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>        <span class="c1">#    materials</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>        <span class="n">matiere1</span><span class="o">=</span><span class="n">Matiere</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">&quot;matiere1&quot;</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>        <span class="n">matiere2</span><span class="o">=</span><span class="n">Matiere</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s2">&quot;matiere2&quot;</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">matieres</span><span class="o">=</span><span class="p">[</span><span class="n">matiere1</span><span class="p">,</span><span class="n">matiere2</span><span class="p">]</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>        <span class="c1">#    students</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a>        <span class="n">eleve11</span><span class="o">=</span><span class="n">Eleve</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="s2">&quot;nom1&quot;</span><span class="p">,</span><span class="s2">&quot;prenom1&quot;</span><span class="p">,</span><span class="n">classe1</span><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a>        <span class="n">eleve21</span><span class="o">=</span><span class="n">Eleve</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span><span class="s2">&quot;nom2&quot;</span><span class="p">,</span><span class="s2">&quot;prenom2&quot;</span><span class="p">,</span><span class="n">classe1</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a>        <span class="n">eleve32</span><span class="o">=</span><span class="n">Eleve</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span><span class="s2">&quot;nom3&quot;</span><span class="p">,</span><span class="s2">&quot;prenom3&quot;</span><span class="p">,</span><span class="n">classe2</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a>        <span class="n">eleve42</span><span class="o">=</span><span class="n">Eleve</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span><span class="s2">&quot;nom4&quot;</span><span class="p">,</span><span class="s2">&quot;prenom4&quot;</span><span class="p">,</span><span class="n">classe2</span><span class="p">)</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">eleves</span><span class="o">=</span><span class="p">[</span><span class="n">eleve11</span><span class="p">,</span><span class="n">eleve21</span><span class="p">,</span><span class="n">eleve32</span><span class="p">,</span><span class="n">eleve42</span><span class="p">]</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a>        <span class="c1">#  the notes</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a>        <span class="n">note1</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="n">eleve11</span><span class="p">,</span><span class="n">matiere1</span><span class="p">)</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a>        <span class="n">note2</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="n">eleve21</span><span class="p">,</span><span class="n">matiere1</span><span class="p">)</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26"></a>        <span class="n">note3</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="n">eleve32</span><span class="p">,</span><span class="n">matiere1</span><span class="p">)</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a>        <span class="n">note4</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">16</span><span class="p">,</span><span class="n">eleve42</span><span class="p">,</span><span class="n">matiere1</span><span class="p">)</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a>        <span class="n">note5</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="n">eleve11</span><span class="p">,</span><span class="n">matiere2</span><span class="p">)</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29"></a>        <span class="n">note6</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="n">eleve21</span><span class="p">,</span><span class="n">matiere2</span><span class="p">)</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30"></a>        <span class="n">note7</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="n">eleve32</span><span class="p">,</span><span class="n">matiere2</span><span class="p">)</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31"></a>        <span class="n">note8</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="n">eleve42</span><span class="p">,</span><span class="n">matiere2</span><span class="p">)</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">notes</span><span class="o">=</span><span class="p">[</span><span class="n">note1</span><span class="p">,</span><span class="n">note2</span><span class="p">,</span><span class="n">note3</span><span class="p">,</span><span class="n">note4</span><span class="p">,</span><span class="n">note5</span><span class="p">,</span><span class="n">note6</span><span class="p">,</span><span class="n">note7</span><span class="p">,</span><span class="n">note8</span><span class="p">]</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33"></a>
+<a id="__codelineno-0-34" name="__codelineno-0-34"></a>    <span class="c1">#-----------</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35"></a>    <span class="c1">#    interface</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36"></a>    <span class="c1">#-----------</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37"></a>
+<a id="__codelineno-0-38" name="__codelineno-0-38"></a>    <span class="c1">#    class list</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">getClasses</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">classes</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41"></a>
+<a id="__codelineno-0-42" name="__codelineno-0-42"></a>    <span class="c1">#    list of materials</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">getMatieres</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">matieres</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45"></a>
+<a id="__codelineno-0-46" name="__codelineno-0-46"></a>    <span class="c1">#    list of students</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">getEleves</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">eleves</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49"></a>
+<a id="__codelineno-0-50" name="__codelineno-0-50"></a>    <span class="c1">#    lIST OF NOTES</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">getNotes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">notes</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>第 4 行：我们导入包含 [DAO] 层所处理的实体的模块；</li>
+<li>第 8 行：构造函数没有参数。它硬编码了四个列表：<ul>
+<li>第 10–12 行：类列表；</li>
+<li>第 14–16 行：科目列表；</li>
+<li>第 18–22 行：学生列表；</li>
+<li>第24–32行：成绩列表。</li>
+</ul>
+</li>
+<li>第 39–52 行：[dao] 层接口的四个方法仅返回对构造函数构建的四个列表的引用。</li>
+</ul>
+<p>一个测试程序可能如下所示：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span>
+<span class="normal"><a href="#__codelineno-1-20">20</a></span>
+<span class="normal"><a href="#__codelineno-1-21">21</a></span>
+<span class="normal"><a href="#__codelineno-1-22">22</a></span>
+<span class="normal"><a href="#__codelineno-1-23">23</a></span>
+<span class="normal"><a href="#__codelineno-1-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="c1">#  importing the [dao] entity and layer module</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">entites</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dao</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="c1">#    layer instantiation [dao]</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="n">dao</span><span class="o">=</span><span class="n">Dao</span><span class="p">()</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="c1">#    class list</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="k">for</span> <span class="n">classe</span> <span class="ow">in</span> <span class="n">dao</span><span class="o">.</span><span class="n">getClasses</span><span class="p">():</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a>    <span class="nb">print</span> <span class="n">classe</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="c1">#    class list</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="k">for</span> <span class="n">matiere</span> <span class="ow">in</span> <span class="n">dao</span><span class="o">.</span><span class="n">getMatieres</span><span class="p">():</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a>    <span class="nb">print</span> <span class="n">matiere</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="c1">#    class list</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="k">for</span> <span class="n">eleve</span> <span class="ow">in</span> <span class="n">dao</span><span class="o">.</span><span class="n">getEleves</span><span class="p">():</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a>    <span class="nb">print</span> <span class="n">eleve</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="c1">#    list of classes</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="k">for</span> <span class="n">note</span> <span class="ow">in</span> <span class="n">dao</span><span class="o">.</span><span class="n">getNotes</span><span class="p">():</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24"></a>    <span class="nb">print</span> <span class="n">note</span>
+</code></pre></div></td></tr></table></div>
+<p>注释已说明一切。第 11–24 行使用了 [dao] 层接口。这里并未对该层的实际实现做出任何假设。在第 8 行，我们实例化了 [dao] 层。在此处，我们做出了以下假设：类名和构造函数类型。存在一些解决方案可以让我们避免这种依赖。</p>
+<p>运行此脚本的结果如下：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>Classe[1,classe1]
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Classe[2,classe2]
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Matiere[1,matiere1,1]
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Matiere[2,matiere2,2]
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Eleve[11,prenom1,nom1,Classe[1,classe1]]
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Eleve[21,prenom2,nom2,Classe[1,classe1]]
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Eleve[32,prenom3,nom3,Classe[2,classe2]]
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>Eleve[42,prenom4,nom4,Classe[2,classe2]]
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>Note[1,10,Eleve[11,prenom1,nom1,Classe[1,classe1]],Matiere[1,matiere1,1]]
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>Note[2,12,Eleve[21,prenom2,nom2,Classe[1,classe1]],Matiere[1,matiere1,1]]
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>Note[3,14,Eleve[32,prenom3,nom3,Classe[2,classe2]],Matiere[1,matiere1,1]]
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a>Note[4,16,Eleve[42,prenom4,nom4,Classe[2,classe2]],Matiere[1,matiere1,1]]
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a>Note[5,6,Eleve[11,prenom1,nom1,Classe[1,classe1]],Matiere[2,matiere2,2]]
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a>Note[6,8,Eleve[21,prenom2,nom2,Classe[1,classe1]],Matiere[2,matiere2,2]]
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a>Note[7,10,Eleve[32,prenom3,nom3,Classe[2,classe2]],Matiere[2,matiere2,2]]
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a>Note[8,12,Eleve[42,prenom4,nom4,Classe[2,classe2]],Matiere[2,matiere2,2]]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading409021886864318"></a></p>
+<h2 id="74">7.4. <span style="color: #4f81bd">[业务]层</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005A200000117ADD7AFF9.png" width="680" height="132" style="display:inline-block; margin:4px;width:17.997cm;height:3.482cm;" class="odt-zoomable" data-zoom-src="images/10000000000005A200000117ADD7AFF9.png" /></td></tr></table>
+
+<p>[业务]层实现了以下接口：</p>
+<ul>
+<li><em>getClasses</em> 返回初中班级的列表；</li>
+<li><em>getMatieres</em> 返回学科列表；</li>
+<li><em>getStudents</em> 返回学生列表；</li>
+<li><em>getGrades</em> 返回成绩列表；</li>
+<li><em>getStatsForStudent</em> 返回学生 <em>idStudent</em> 的成绩及其相关信息：<em>加权平均分</em>、<em>最低分</em>、<em>最高分</em>。 </li>
+</ul>
+<p>[展示]层仅会使用这些方法。它无需了解这些方法的具体实现方式。</p>
+<p><em>getStatsForStudent</em> 方法返回一个 [StatsForStudent] 类型的对象，结构如下：</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> StatsForEleve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># constructeur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span> eleve<span style="color:#008080">,</span> notes<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on mémorise les paramètres</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">=</span>eleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>notes<span style="color:#008080">=</span>notes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on s&#x27;arrête s&#x27;il n&#x27;y a pas de notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> len<span style="color:#008080">(</span>notes<span style="color:#008080">)==</span>0<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># exploitation des notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        sommePonderee<span style="color:#008080">=</span>0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        sommeCoeff<span style="color:#008080">=</span>0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>max<span style="color:#008080">=-</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>min<span style="color:#008080">=</span>21</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> notes<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            valeur<span style="color:#008080">=</span>note<span style="color:#0000ff">.</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            coeff<span style="color:#008080">=</span>note<span style="color:#0000ff">.</span>matiere<span style="color:#0000ff">.</span>coefficient</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            sommeCoeff<span style="color:#008080">+=</span>coeff</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            sommePonderee<span style="color:#008080">+=</span>valeur<span style="color:#008080">*</span>coeff</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> valeur<span style="color:#008080">&lt;</span>self<span style="color:#0000ff">.</span>min<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                self<span style="color:#0000ff">.</span>min<span style="color:#008080">=</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> valeur<span style="color:#008080">&gt;</span>self<span style="color:#0000ff">.</span>max<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                self<span style="color:#0000ff">.</span>max<span style="color:#008080">=</span>valeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># calcul de la moyenne de l&#x27;élève</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>moyennePonderee<span style="color:#008080">=</span>float<span style="color:#008080">(</span>sommePonderee<span style="color:#008080">)/</span>sommeCoeff</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __str__<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># cas de l&#x27;élève sans notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> len<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>notes<span style="color:#008080">)==</span>0<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Eleve={0}, notes=[]&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># cas de l&#x27;élève avec notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        str<span style="color:#008080">=</span><span style="color:#a31515">&quot;&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> self<span style="color:#0000ff">.</span>notes<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            str<span style="color:#008080">+=</span><span style="color:#a31515">&quot;{0} &quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>note<span style="color:#0000ff">.</span>valeur<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#a31515">&quot;Eleve={0}, notes=[{1}], max={2}, min={3}, moyenne={4}&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>self<span style="color:#0000ff">.</span>eleve<span style="color:#008080">,</span> str<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>max<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>min<span style="color:#008080">,</span> self<span style="color:#0000ff">.</span>moyennePonderee<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+<li>第 3 行：构造函数接受两个参数： <ul>
+<li>一个指向 [Student] 类型学生的引用，用于计算其指标；</li>
+<li>一个指向其成绩的引用，即 [Grade] 对象的列表。</li>
+</ul>
+</li>
+<li>第 8-9 行：如果成绩列表为空，则在此处终止。</li>
+<li>否则，第 11–25 行：计算以下指标：<ul>
+<li><em>self.weightedAverage</em>：按科目权重加权的学生平均分；</li>
+<li><em>self.min</em>：该学生的最低成绩；</li>
+<li><em>self.max</em>：该学生的最高成绩。</li>
+</ul>
+</li>
+<li>第 28 行：用于按第 36 行指定的格式显示班级成绩的方法。</li>
+</ul>
+<p>该类的测试脚本可以如下所示：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="c1">#  import of entity modules, [dao] layer and [metier] layer</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">entites</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dao</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">metier</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="c1">#    a class</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="n">classe1</span><span class="o">=</span><span class="n">Classe</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">&quot;6e A&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="c1">#  one student in this class</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="n">paul_durand</span><span class="o">=</span><span class="n">Eleve</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">&quot;durand&quot;</span><span class="p">,</span><span class="s2">&quot;paul&quot;</span><span class="p">,</span><span class="n">classe1</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="c1">#    three materials</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="n">maths</span><span class="o">=</span><span class="n">Matiere</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">&quot;maths&quot;</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="n">francais</span><span class="o">=</span><span class="n">Matiere</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s2">&quot;francais&quot;</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="n">anglais</span><span class="o">=</span><span class="n">Matiere</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="s2">&quot;anglais&quot;</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="c1">#  grades in these subjects for the student</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="n">note_maths</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="n">paul_durand</span><span class="p">,</span><span class="n">maths</span><span class="p">)</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="n">note_francais</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="n">paul_durand</span><span class="p">,</span><span class="n">francais</span><span class="p">)</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="n">note_anglais</span><span class="o">=</span><span class="n">Note</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="n">paul_durand</span><span class="p">,</span><span class="n">anglais</span><span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="c1">#  indicators are displayed</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span class="nb">print</span> <span class="n">StatsForEleve</span><span class="p">(</span><span class="n">paul_durand</span><span class="p">,[</span><span class="n">note_maths</span><span class="p">,</span> <span class="n">note_francais</span><span class="p">,</span><span class="n">note_anglais</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+<p>屏幕输出如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Eleve=Eleve[1,paul,durand,Classe[1,6e A]], notes=[10 12 14 ], max=14, min=10, moyenne=12.6666666667
+</code></pre></div>
+<p>让我们回到我们的分层架构：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005A1000000FBFAA8B3C8.png" width="680" height="118" style="display:inline-block; margin:4px;width:17.997cm;height:3.134cm;" class="odt-zoomable" data-zoom-src="images/10000000000005A1000000FBFAA8B3C8.png" /></td></tr></table>
+
+<p>[Business] 类通过以下方式实现 [business] 层：</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">class</span> Metier<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># constructeur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> __init__<span style="color:#008080">(</span>self<span style="color:#008080">,</span>dao<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on mémorise la référence sur la couche [dao]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        self<span style="color:#0000ff">.</span>dao<span style="color:#008080">=</span>dao</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#-----------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># interface</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#-----------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># les indicateurs sur les notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getStatsForEleve<span style="color:#008080">(</span>self<span style="color:#008080">,</span>idEleve<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># Stats pour l&#x27;élève de n° idEleve</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># recherche de l&#x27;élève</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        trouve<span style="color:#008080">=</span>False</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        i<span style="color:#008080">=</span>0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        eleves<span style="color:#008080">=</span>self<span style="color:#0000ff">.</span>getEleves<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">while</span> <span style="color:#0000ff">not</span> trouve <span style="color:#0000ff">and</span> i<span style="color:#008080">&lt;</span>len<span style="color:#008080">(</span>eleves<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            trouve<span style="color:#008080">=</span>eleves<span style="color:#008080">[</span>i<span style="color:#008080">]</span><span style="color:#0000ff">.</span>id<span style="color:#008080">==</span>idEleve</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            i<span style="color:#008080">+=</span>1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># a-t-on trouvé ?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> trouve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">raise</span> RuntimeError<span style="color:#008080">(</span><span style="color:#a31515">&quot;L&#x27;eleve [{0}] n&#x27;existe pas&quot;</span><span style="color:#0000ff">.</span>format<span style="color:#008080">(</span>idEleve<span style="color:#008080">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">else</span><span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            eleve<span style="color:#008080">=</span>eleves<span style="color:#008080">[</span>i<span style="color:#008080">-</span>1<span style="color:#008080">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># liste de toutes les notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        notes<span style="color:#008080">=[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">for</span> note <span style="color:#0000ff">in</span> self<span style="color:#0000ff">.</span>getNotes<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#008000"># on ajoute à notes, toutes les notes de l&#x27;élève</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">if</span> note<span style="color:#0000ff">.</span>eleve<span style="color:#0000ff">.</span>id<span style="color:#008080">==</span>idEleve<span style="color:#008080">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                notes<span style="color:#0000ff">.</span>append<span style="color:#008080">(</span>note<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#008000"># on rend le résultat</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> StatsForEleve<span style="color:#008080">(</span>eleve<span style="color:#008080">,</span>notes<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># la liste des classes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getClasses<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getClasses<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># la liste des matières</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getMatieres<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getMatieres<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># la liste des élèves</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getEleves<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getEleves<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># la liste des notes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">def</span> getNotes<span style="color:#008080">(</span>self<span style="color:#008080">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> self<span style="color:#0000ff">.</span>dao<span style="color:#0000ff">.</span>getNotes<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+</code></pre></div>
+
+<ul>
+<li>第 3–5 行：构造函数接收对 [dao] 层的引用。[business] 层必须拥有此引用。在此，我们通过其构造函数提供该引用。其他解决方案也是可行的。在水平表示的分层架构中，每一层都必须拥有对其右侧层的引用；</li>
+<li>第 36–49 行：<em>getClasses</em>、<em>getSubjects</em>、<em>getStudents</em> 和 <em>getGrades</em> 方法仅将调用委托给 [dao] 层中同名的方法；</li>
+<li>第 12 行：<em>getStatsForStudent</em> 方法接收一个参数，即需要返回统计信息的学生的 ID。</li>
+<li>第 17 行：将在所有学生的列表中搜索该学生；</li>
+<li>第 18–20 行：搜索循环；</li>
+<li>第 23 行：如果未找到该学生，则抛出异常；</li>
+<li>否则，第 25 行：将找到的学生存储起来；</li>
+<li>第 28–31 行：遍历所有初中年级，查找属于该存储学生所属的年级；</li>
+<li>一旦找到，即可构建所需的 <em>StatsForEleve</em> 对象。</li>
+</ul>
+<p><a id="refheading409041886864318"></a></p>
+<h2 id="75">7.5. <span style="color: #4f81bd">[控制台] 层</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000059F000000FC9E7B0F1A.png" width="680" height="119" style="display:inline-block; margin:4px;width:17.997cm;height:3.152cm;" class="odt-zoomable" data-zoom-src="images/100000000000059F000000FC9E7B0F1A.png" /></td></tr></table>
+
+<p>[控制台]层由以下脚本实现：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span>
+<span class="normal"><a href="#__codelineno-5-21">21</a></span>
+<span class="normal"><a href="#__codelineno-5-22">22</a></span>
+<span class="normal"><a href="#__codelineno-5-23">23</a></span>
+<span class="normal"><a href="#__codelineno-5-24">24</a></span>
+<span class="normal"><a href="#__codelineno-5-25">25</a></span>
+<span class="normal"><a href="#__codelineno-5-26">26</a></span>
+<span class="normal"><a href="#__codelineno-5-27">27</a></span>
+<span class="normal"><a href="#__codelineno-5-28">28</a></span>
+<span class="normal"><a href="#__codelineno-5-29">29</a></span>
+<span class="normal"><a href="#__codelineno-5-30">30</a></span>
+<span class="normal"><a href="#__codelineno-5-31">31</a></span>
+<span class="normal"><a href="#__codelineno-5-32">32</a></span>
+<span class="normal"><a href="#__codelineno-5-33">33</a></span>
+<span class="normal"><a href="#__codelineno-5-34">34</a></span>
+<span class="normal"><a href="#__codelineno-5-35">35</a></span>
+<span class="normal"><a href="#__codelineno-5-36">36</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1">#    -*- coding=utf-8 -*-</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="c1">#  import from entity module, [dao] module, [metier] module</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">entites</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dao</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">metier</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="c1">#    ----------- layer [console]</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="c1">#    instantiation layer [metier]</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="n">metier</span><span class="o">=</span><span class="n">Metier</span><span class="p">(</span><span class="n">Dao</span><span class="p">())</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="c1">#  request/response</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="n">fini</span><span class="o">=</span><span class="kc">False</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="k">while</span> <span class="ow">not</span> <span class="n">fini</span><span class="p">:</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a>    <span class="c1">#    question</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a>    <span class="nb">print</span> <span class="s2">&quot;numero de l&#39;eleve (&gt;=1 et * pour arreter) : &quot;</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a>    <span class="c1">#    answer</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a>    <span class="n">reponse</span><span class="o">=</span><span class="n">raw_input</span><span class="p">()</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a>    <span class="c1">#    finished?</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a>    <span class="k">if</span> <span class="n">reponse</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">==</span><span class="s2">&quot;*&quot;</span><span class="p">:</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a>        <span class="k">break</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a>    <span class="c1">#  is the input correct?</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a>    <span class="n">ok</span><span class="o">=</span><span class="kc">False</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a>        <span class="n">idEleve</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">reponse</span><span class="p">,</span><span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25"></a>        <span class="n">ok</span><span class="o">=</span><span class="n">idEleve</span><span class="o">&gt;=</span><span class="mi">1</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26"></a>    <span class="k">except</span><span class="p">:</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27"></a>        <span class="k">pass</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28"></a>    <span class="c1">#    correct data?</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30"></a>        <span class="nb">print</span> <span class="s2">&quot;Saisie incorrecte. Recommencez...&quot;</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31"></a>        <span class="k">continue</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32"></a>    <span class="c1">#  calculation</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34"></a>        <span class="nb">print</span> <span class="n">metier</span><span class="o">.</span><span class="n">getStatsForEleve</span><span class="p">(</span><span class="n">idEleve</span><span class="p">)</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35"></a>    <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">,</span><span class="n">erreur</span><span class="p">:</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36"></a>        <span class="nb">print</span> <span class="s2">&quot;L&#39;erreur suivante s&#39;est produite : </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">erreur</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>第 10 行：同时实例化 [dao] 和 [business] 层。这是我们的代码对这些层实现的唯一依赖；</li>
+<li>第 34 行：我们使用了 [business] 层的接口；</li>
+<li>第 19 行：<em>strip</em> 方法用于去除字符串首尾的空格；</li>
+<li>第 20 行：<em>break</em> 语句用于退出循环；</li>
+<li>第 24 行：尝试将输入的字符串转换为十进制整数；</li>
+<li>第 29 行：只有当第 25 行已执行时，<em><code>ok</code></em> 才为真；</li>
+<li>第 31 行：<em><code>continue</code></em> 允许循环从中途重新开始；</li>
+<li>第 34 行：计算指标；</li>
+<li>第 35 行：捕获可能源自 [业务] 层的 <em>RuntimeError</em> 异常。</li>
+</ul>
+<p>以下是一个执行示例：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>xx
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>Saisie incorrecte. Recommencez...
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>-4
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>Saisie incorrecte. Recommencez...
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>11
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>Eleve=Eleve[11,prenom1,nom1,Classe[1,classe1]], notes=[10 6 ], max=10, min=6, mo
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>yenne=7.33333333333
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>111
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>L&#39;erreur suivante s&#39;est produite : L&#39;eleve [111] n&#39;existe pas
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>numero de l&#39;eleve (&gt;=1 et * pour arreter) :
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>*
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        本教程由 <strong>Serge Tahé</strong> 编写，根据
+<em>知识共享 署名-非商业性使用-
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
