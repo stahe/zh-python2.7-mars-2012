@@ -1,0 +1,1568 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="通过示例学习Python 2.7">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/zh-python2.7-mars-2012/python-anguouu.html">
+      
+      
+        <link rel="prev" href="python-eanguoanhu.html">
+      
+      
+        <link rel="next" href="iani-impots-eieuu-web.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>12. Python 网络服务 - 通过示例学习Python 2.7</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "通过示例学习Python 2.7";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#12-python" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-header__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            通过示例学习Python 2.7
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              12. Python 网络服务
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="通过示例学习Python 2.7" class="md-nav__button md-logo" aria-label="通过示例学习Python 2.7" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    通过示例学习Python 2.7
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/zh-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欢迎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ianan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 前言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nhuang-python-iehii.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 安装 Python 解释器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihuhihi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 应用练习 – [IMPOTS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="eiuuiiang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ihang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 异常
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enengiaouuieouianheng.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 分层架构与接口编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingongiani---impots-eie-enengiaou.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 应用练习 - [IMPOTS] 配合 分层架构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sgbd-ehiongmysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. SGBD 的使用MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-impots-u-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 练习 [IMPOTS] 与 MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="python-eanguoanhu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Python 的网络函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Python 网络服务
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="python-anguouu.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Python 网络服务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#121" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1. 日期/时间客户端/服务器应用程序
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.1. 日期/时间客户端/服务器应用程序">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1211" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.1. 服务器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1212" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.2. 两个测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1213" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.3. 一个编程实现的客户端
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1214" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.4. 结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2. 服务器获取客户端发送的参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.2. 服务器获取客户端发送的参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1221-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.1. Web服务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1222-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.2. 客户端 GET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1223" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.3. 结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1224-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.4. 客户端 POST
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1225" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.5. 结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#123-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3. 从 Web 服务中获取环境变量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3. 从 Web 服务中获取环境变量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1231-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.1. Web服务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1232" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.2. 预设客户端
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1233" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.3. 结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-impots-eieuu-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 练习 [IMPOTS] 配合服务 WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enanghui-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 文档处理 XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iani-impots-eie-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 练习 [IMPOTS] 配合 XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading383302423505" name="refheading383302423505" class="odt-bookmark-anchor"></span></p>
+<h1 id="12-python">12. <span style="color: #365f91">Python 网络服务</span></h1>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E30000014CB0D83B1A.png" width="159" height="232" style="display:inline-block; margin:4px;width:4.2cm;height:6.151cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E30000014CB0D83B1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Python脚本可由服务器WEB执行。该服务器将负责监听客户端请求。从客户端的角度来看，调用服务WEB等同于请求该服务的URL。 客户端可以使用任何语言编写，特别是 Python。我们需要学会与 WEB 服务“对话”，即理解 Web 服务器与其客户端之间的 <em>Http</em> 通信协议。这就是后续程序的目标。</p>
+<p>Web服务脚本将<em>由WampServer的Apache</em> Web服务器执行。需将其放置在特定目录中：<span id="cgi-bin" name="cgi-bin" class="odt-bookmark-anchor"></span> <em>&lt;WampServer&gt;\bin\apache\apachex.y.z\</em>cgi-bin，其中 <em>&lt;WampServer&gt;</em> 是 <em>WampServer</em> 的安装目录，<em>x.y.z</em> 是 Apache Web 服务器的版本号。</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012C0000012593D08DD1.png" width="210" height="205" style="display:inline-block; margin:4px;width:5.56cm;height:5.429cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C0000012593D08DD1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>仅将 Python 脚本放置在 &lt;cgi-bin&gt; 文件夹中是不够的。脚本的第一行必须指定要使用的 Python 解释器的路径。该路径以注释形式写入：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>#!D:\Programs\ActivePython\Python2.7.2\python.exe
+</code></pre></div>
+<p>读者应根据自身环境调整此路径。</p>
+<p><span id="refheading383322423505" name="refheading383322423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="121">12.1. <span style="color: #4f81bd">日期/时间客户端/服务器应用程序</span></h2>
+<p>我们的第一个Web服务将是一个日期和时间服务：客户端将接收当前的日期和时间。</p>
+<p><span id="refheading383342423505" name="refheading383342423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1211">12.1.1. <span style="color: #4f81bd">服务器</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">该程序（web_02）</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">#!D:\Programs\ActivePython\Python2.7.2\python.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> time</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 头信息</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Content-Type: text/plain\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 向客户端发送时间</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # 本地时间：自 1970 年 1 月 1 日以来的毫秒数</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # “日期和时间显示格式</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # d：2位数的日期</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # m：2位数的月份</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # y：2位数的年份</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # H：小时 0,23</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # M：分钟</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # S：秒</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> time<span style="color:#0000ff">.</span>strftime<span style="color:#008080">(</span><span style="color:#a31515">&#x27;%d/%m/%y %H:%M:%S&#x27;</span><span style="color:#008080">,</span>time<span style="color:#0000ff">.</span>localtime<span style="color:#008080">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>注：</p>
+<ul>
+<li>第 6 行：脚本必须自行生成部分发给客户端的 HTTP 响应头。这些头部将附加在 Apache 服务器自身生成的 HTTP 头部之后。第 6 行的 HTTP 头部告知客户端，我们将向其发送格式为 <em>text/plain</em> 的资源，即未格式化的文本。 请注意头部末尾的“\n”，它将在头部之后生成一个空行。这是必需的：正是这一空行向HTTP客户端标记响应HTTP头部的结束。随后是客户端请求的资源，此处为未格式化的文本；</li>
+<li>第 18 行：发送给客户端的资源是一段显示当前日期和时间的文本。</li>
+</ul>
+<p><span id="refheading383362423505" name="refheading383362423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1212">12.1.2. <span style="color: #4f81bd"><strong>两个测试</strong></span></h3>
+<p>如前所述，上述脚本可直接在命令行窗口中通过 Python 解释器运行。这有助于排查可能的语法或运行错误。结果如下：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>cmd&gt;%python% web_02.py
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>Content-Type: text/plain
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>24/06/11 11:16:55
+</code></pre></div></td></tr></table></div>
+<p>在完成上述测试后，可将脚本放置于 Apache 服务器的 &lt;<em>cgi-bin</em>&gt; 目录中（参见第<a href="#cgi-bin"><u><span style="color: #0563c1"> 12</span></u></a> 节）。现在启动 <em>WampServer</em> 应用程序。这将同时启动 Apache 网页服务器和 MySQL 数据库管理系统。 目前我们仅使用Web服务器。随后，通过浏览器访问以下URL页面：<em>http://localhost/cgi-bin/web_02.py</em>：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000054B0000010447CAD873.png" width="678" height="130" style="display:inline-block; margin:4px;width:17.926cm;height:3.44cm;" class="odt-zoomable" data-zoom-src="images/100000000000054B0000010447CAD873.png" /></td></tr></table>
+
+<ul>
+<li>在 [1] 中：请求的 URL；</li>
+<li>在 [2] 中：浏览器显示的响应；</li>
+<li>在 [3] 中：Web 浏览器接收到的源代码。这确实是 Python 脚本发送的内容。</li>
+</ul>
+<p>借助某些工具（此处为Firebug，一款Firefox浏览器插件），我们可以查看与服务器交换的HTTP头部信息。上文所示，网页浏览器接收到了以下HTTP头部：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Date: Fri, 24 Jun 2011 09:35:02 GMT
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Server: Apache/2.2.6 (Win32) PHP/5.2.5
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Keep-Alive: timeout=5, max=100
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Connection: Keep-Alive
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Transfer-Encoding: chunked
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Content-Type: text/plain
+</code></pre></div></td></tr></table></div>
+<p>第7-8行是Python脚本发送的HTTP头，前面的几行则由Apache Web服务器生成。</p>
+<p><span id="refheading383382423505" name="refheading383382423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1213">12.1.3. <span style="color: #4f81bd">一个编程实现的客户端</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序（client_web_02）</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>现在编写一个脚本，作为前述Web服务的客户端。利用<em>httplib模块</em>的功能，该模块简化了HTTP客户端的编写。</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib<span style="color:#008080">,</span>re</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 常量</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_02.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 跟踪</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 发送请求</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET&quot;</span><span style="color:#008080">,</span> URL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 处理响应</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 内容</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">contenu<span style="color:#008080">=</span>reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 关闭连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;------\n&quot;</span><span style="color:#008080">,</span>contenu<span style="color:#008080">,</span><span style="color:#a31515">&quot;-----\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 获取时间相关元素</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">elements<span style="color:#008080">=</span>re<span style="color:#0000ff">.</span>match<span style="color:#008080">(</span><span style="color:#a31515">r&quot;^(\d\d)/(\d\d)/(\d\d) (\d\d):(\d\d):(\d\d)\s*$&quot;</span><span style="color:#008080">,</span>contenu<span style="color:#008080">)</span><span style="color:#0000ff">.</span>groups<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Jour=%s,Mois=%s,An=%s,Heures=%s,Minutes=%s,Secondes=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>elements<span style="color:#008080">[</span>0<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>1<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>2<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>3<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>4<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>5<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>注：</p>
+<ul>
+<li>第 3 行：<em>re</em> 模块用于正则表达式<em>，httplib</em> 模块用于 HTTP 客户端功能；</li>
+<li>第 9 行：通过第 6 行定义的 HOST 的 80 端口建立 Http 连接；</li>
+<li>第11行：跟踪功能可查看客户端请求和服务器响应的HTTP头信息；</li>
+<li>第13行：调用Web服务中的URL。 调用该服务有两种方式：使用 Http 命令 GET 或 POST。两者的区别将在后文说明。此处将使用 Http 命令 GET 进行调用；</li>
+<li>第15行：读取服务器的响应。此处获取的是完整的响应内容：包括HTTP头部和客户端请求的资源。在响应中，服务器可能要求客户端进行重定向。在此情况下，<em>客户端</em>httplib会自动执行重定向。因此，最终获得的响应是重定向后的结果；</li>
+<li>第17行：响应由HTTP头和客户端请求的文档组成。若仅需获取HTTP头，可<em>使用[reponse].getHeaders()</em>。若需获取文档，则<em>使用[reponse].read()；</em></li>
+<li>第19行：获取到Web服务器的响应后，关闭与服务器的连接；</li>
+<li>已知服务器发送的文档是一行格式为 15/06/11 14:56:36 的文本。第 22-26 行，使用正则表达式提取该行中的各个元素。</li>
+</ul>
+<p><span id="refheading383402423505" name="refheading383402423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1214">12.1.4. <span style="color: #4f81bd">结果</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>send: &#39;GET /cgi-bin/web_02.py HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding: identity\r\n\r\n&#39;
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>reply: &#39;HTTP/1.1 200 OK\r\n&#39;
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>header: Date: Tue, 14 Feb 2012 14:51:07 GMT
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>header: Server: Apache/2.2.17 (Win32) PHP/5.3.5
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>header: Transfer-Encoding: chunked
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>header: Content-Type: text/plain
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>------
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>14/02/12 15:51:07
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>-----
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>Jour=14,Mois=02,An=12,Heures=15,Minutes=51,Secondes=07
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第1行：客户端发送给Web服务器的HTTP头；</li>
+<li>第2-6行：Web服务器响应中的HTTP头部；</li>
+<li>第 8 行：服务器发送的文档；</li>
+<li>第11行：对其处理的结果；</li>
+</ul>
+<p><span id="refheading383422423505" name="refheading383422423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="122">12.2. <span style="color: #4f81bd">服务器获取客户端发送的参数</span></h2>
+<p>在HTTP协议中，客户端有两种方法向Web服务器传递参数：</p>
+<ol>
+<li>它以 </li>
+</ol>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic">GET url?param1=val1&amp;param2=val2&amp;param3=val3… </span><span style="font-style:italic">HTTP/1.0</span></span></span>
+</code></pre></div>
+
+<p>其中 <em>vali</em> 中的值必须事先经过编码，以便将某些保留字符替换为相应的十六进制值。</p>
+<ol>
+<li>以以下形式请求服务的 URL： </li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>POST url HTTP/1.0
+</code></pre></div>
+<p>随后在发送至服务器的HTTP头部中加入以下头部：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Content-length: N
+</code></pre></div>
+<p>客户端发送的后续头部信息以空行结尾。随后，它可以将数据以以下形式发送：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>val1&amp;param2=val2&amp;param3=val3…
+</code></pre></div>
+<p>其中 <em>vali</em> 必须像 GET 方法那样预先进行编码。发送给服务器的字符数必须为 N，其中 N 是标头中声明的值：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Content-length: N
+</code></pre></div>
+<p><span id="refheading383442423505" name="refheading383442423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1221-web">12.2.1. <span style="color: #4f81bd">Web服务</span></h3>
+<p>以下Web服务从客户端接收3个参数：<em>nom</em>、<em>prenom</em>、<em>age</em>。 它将这些参数存储在一个名为 <em>cgi.FieldStorage</em> 的字典中，该字典由模块 <em>cgi</em> 提供。 参数 <em>parami</em> 的值 <em>vali</em> 是通过 <em>vali=cgi.FieldStorage().getlist(&quot;parami&quot;)</em> 获取的。如果客户端请求中不包含参数 parami，则会得到一个包含：</p>
+<ul>
+<li>如果客户端请求中不存在参数 <em>parami</em>，则为 0 个元素；</li>
+<li>若客户端请求中包含 1 次参数 parami，则返回 1 个元素；</li>
+<li>如果客户端请求中包含 <em>parami</em> 参数 <em>n</em> 次，则返回 n 个元素。</li>
+</ul>
+<p>获取参数后，脚本将它们返回给客户端。</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (web_03)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">#!D:\Programs\ActivePython\Python2.7.2\python.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> cgi</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 头部信息</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Content-Type: text/plain\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 服务器接收客户端发送的信息</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 此处名字=P&amp;姓氏=N&amp;年龄=A</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">formulaire<span style="color:#008080">=</span>cgi<span style="color:#0000ff">.</span>FieldStorage<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 将其发回给客户端</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;informations recues du service web [prenom=%s,nom=%s,age=%s]&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>formulaire<span style="color:#0000ff">.</span>getlist<span style="color:#008080">(</span><span style="color:#a31515">&quot;prenom&quot;</span><span style="color:#008080">),</span>formulaire<span style="color:#0000ff">.</span>getlist<span style="color:#008080">(</span><span style="color:#a31515">&quot;nom&quot;</span><span style="color:#008080">),</span>formulaire<span style="color:#0000ff">.</span>getlist<span style="color:#008080">(</span><span style="color:#a31515">&quot;age&quot;</span><span style="color:#008080">))</span></span></span>
+</code></pre></div>
+
+<p>可通过网页浏览器进行测试：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004010000012EB70D9054.png" width="513" height="151" style="display:inline-block; margin:4px;width:13.561cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/10000000000004010000012EB70D9054.png" /></td></tr></table>
+
+<p>在 [1] 中，是 Web 服务的 URL。请注意存在三个参数：<em>nom</em>、<em>prenom</em>、<em>age</em>。 在 [2] 中，这是 Web 服务的响应。</p>
+<p><span id="refheading383462423505" name="refheading383462423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1222-get">12.2.2. <span style="color: #4f81bd">客户端 GET</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (client_web_03_GET)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib<span style="color:#008080">,</span>urllib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 常量</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_03.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PRENOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;Jean-Paul&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">NOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;de la Huche&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">AGE<span style="color:#008080">=</span>42</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 参数在发送至服务器前必须进行编码</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">params <span style="color:#008080">=</span> urllib<span style="color:#0000ff">.</span>urlencode<span style="color:#008080">({</span><span style="color:#a31515">&#x27;nom&#x27;</span><span style="color:#008080">:</span> NOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;prenom&#x27;</span><span style="color:#008080">:</span> PRENOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;age&#x27;</span><span style="color:#008080">:</span> AGE<span style="color:#008080">})</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 参数被放置在URL的末尾</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">+=</span><span style="color:#a31515">&quot;?&quot;</span><span style="color:#008080">+</span>params</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 跟踪</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 发送请求</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET&quot;</span><span style="color:#008080">,</span>URL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 处理响应</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 内容</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">contenu<span style="color:#008080">=</span>reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> contenu<span style="color:#008080">,</span><span style="color:#a31515">&quot;\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 关闭连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p>注：</p>
+<ul>
+<li>第 8-10 行：发送给 Web 服务的 3 个参数的值；</li>
+<li>第13行：需对参数进行编码。此操作通过<em>模块urllib中的方法urlencode</em>实现。该模块在第3行被导入。该方法接受一个字典参数 <em>{param1:val1, param2:val2, ...}；</em></li>
+<li>第 15 行：在 GET 命令（第 21 行）中，客户端需将编码后的参数放置在 Web 服务 URL 的末尾；</li>
+<li>后续行已在前文提及。</li>
+</ul>
+<p><span id="refheading383482423505" name="refheading383482423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1223">12.2.3. <span style="color: #4f81bd">结果</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span>
+<span class="normal"><a href="#__codelineno-8-7">7</a></span>
+<span class="normal"><a href="#__codelineno-8-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>dos&gt;%python% client_03_GET.py
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>send: &#39;GET /cgi-bin/web_03.py?nom=de+la+Huche&amp;age=42&amp;prenom=Jean-Paul HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding: identity\r\n\r\n&#39;
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>reply: &#39;HTTP/1.1 200 OK\r\n&#39;
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>header: Date: Wed, 15 Jun 2011 13:22:15 GMT
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>header: Server: Apache/2.2.6 (Win32) PHP/5.2.5
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>header: Transfer-Encoding: chunked
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>header: Content-Type: text/plain
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>informations recues du client [[&#39;Jean-Paul&#39;],[&#39;de la Huche&#39;],[&#39;42&#39;]]
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>第 2 行：注意参数（姓、名、年龄）的编码；</li>
+<li>第 8 行：Web 服务的响应。</li>
+</ul>
+<p><span id="refheading383502423505" name="refheading383502423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1224-post">12.2.4. <span style="color: #4f81bd">客户端 POST</span></h3>
+<p>客户端 POST 与客户端 GET 类似，只是编码后的参数不再属于目标 URL。 这些参数作为 POST 请求的第三个参数传递（第 19 行）。</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">该程序（client_web_03_POST）</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib<span style="color:#008080">,</span>urllib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 常量</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_03.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PRENOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;Jean-Paul&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">NOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;de la Huche&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">AGE<span style="color:#008080">=</span>42</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 参数在发送至服务器前必须进行编码</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">params <span style="color:#008080">=</span> urllib<span style="color:#0000ff">.</span>urlencode<span style="color:#008080">({</span><span style="color:#a31515">&#x27;nom&#x27;</span><span style="color:#008080">:</span> NOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;prenom&#x27;</span><span style="color:#008080">:</span> PRENOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;age&#x27;</span><span style="color:#008080">:</span> AGE<span style="color:#008080">})</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 跟踪</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 发送请求</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;POST&quot;</span><span style="color:#008080">,</span>URL<span style="color:#008080">,</span>params<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 处理响应</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 内容</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">contenu<span style="color:#008080">=</span>reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> contenu<span style="color:#008080">,</span><span style="color:#a31515">&quot;\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 关闭连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p><span id="refheading383522423505" name="refheading383522423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1225">12.2.5. <span style="color: #4f81bd">结果</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span>
+<span class="normal"><a href="#__codelineno-9-7">7</a></span>
+<span class="normal"><a href="#__codelineno-9-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>dos&gt;%python% client_03_POST.py
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>send: &#39;POST /cgi-bin/web_03.py HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding:identity\r\nContent-Length: 39\r\n\r\nnom=de+la+Huche&amp;age=42&amp;prenom=Jean-Paul&#39;
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>reply: &#39;HTTP/1.1 200 OK\r\n&#39;
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>header: Date: Fri, 24 Jun 2011 12:03:31 GMT
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>header: Server: Apache/2.2.6 (Win32) PHP/5.2.5
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>header: Transfer-Encoding: chunked
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>header: Content-Type: text/plain
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>informations recues du service web [prenom=[&#39;Jean-Paul&#39;],nom=[&#39;de la Huche&#39;],age=[&#39;42&#39;]]
+</code></pre></div></td></tr></table></div>
+<p>注：</p>
+<ul>
+<li>请注意第 2 行，客户端 POST 用于发送编码参数的方法：<ul>
+<li>HTTP头Content-Length指明了将发送给Web服务的字符数；</li>
+<li>该HTTP头之后紧跟一行空行，表示HTTP头结束；</li>
+<li>随后发送了39个字符的编码参数。</li>
+</ul>
+</li>
+<li>第 8 行：Web 服务的响应。</li>
+</ul>
+<p><span id="refheading383542423505" name="refheading383542423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="123-web">12.3. <span style="color: #4f81bd">从 Web 服务中获取环境变量</span></h2>
+<p><span id="refheading383562423505" name="refheading383562423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1231-web">12.3.1. <span style="color: #4f81bd">Web服务</span></h3>
+<p>Python CGI脚本在具有属性的系统环境中运行。其属性及其值可在<em>字典os.environ</em>中获取。</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序 (web_04)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">#!D:\Programs\ActivePython\Python2.7.2\python.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> os</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 头信息</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Content-Type: text/plain\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 环境信息</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> <span style="color:#008080">(</span>cle<span style="color:#008080">,</span>valeur<span style="color:#008080">)</span> <span style="color:#0000ff">in</span> os<span style="color:#0000ff">.</span>environ<span style="color:#0000ff">.</span>items<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    print</span> <span style="color:#a31515">&quot;%s : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>cle<span style="color:#008080">,</span>valeur<span style="color:#008080">)</span></span></span>
+</code></pre></div>
+
+<p><strong>注</strong>：</p>
+<ul>
+<li>第 3 行：必须导入 <em>os</em> 模块才能使用“系统”变量。</li>
+</ul>
+<p>如果直接运行上述脚本（c.a.d，作为控制台脚本而非 CGI 脚本），控制台将显示以下结果：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span>
+<span class="normal"><a href="#__codelineno-10-15">15</a></span>
+<span class="normal"><a href="#__codelineno-10-16">16</a></span>
+<span class="normal"><a href="#__codelineno-10-17">17</a></span>
+<span class="normal"><a href="#__codelineno-10-18">18</a></span>
+<span class="normal"><a href="#__codelineno-10-19">19</a></span>
+<span class="normal"><a href="#__codelineno-10-20">20</a></span>
+<span class="normal"><a href="#__codelineno-10-21">21</a></span>
+<span class="normal"><a href="#__codelineno-10-22">22</a></span>
+<span class="normal"><a href="#__codelineno-10-23">23</a></span>
+<span class="normal"><a href="#__codelineno-10-24">24</a></span>
+<span class="normal"><a href="#__codelineno-10-25">25</a></span>
+<span class="normal"><a href="#__codelineno-10-26">26</a></span>
+<span class="normal"><a href="#__codelineno-10-27">27</a></span>
+<span class="normal"><a href="#__codelineno-10-28">28</a></span>
+<span class="normal"><a href="#__codelineno-10-29">29</a></span>
+<span class="normal"><a href="#__codelineno-10-30">30</a></span>
+<span class="normal"><a href="#__codelineno-10-31">31</a></span>
+<span class="normal"><a href="#__codelineno-10-32">32</a></span>
+<span class="normal"><a href="#__codelineno-10-33">33</a></span>
+<span class="normal"><a href="#__codelineno-10-34">34</a></span>
+<span class="normal"><a href="#__codelineno-10-35">35</a></span>
+<span class="normal"><a href="#__codelineno-10-36">36</a></span>
+<span class="normal"><a href="#__codelineno-10-37">37</a></span>
+<span class="normal"><a href="#__codelineno-10-38">38</a></span>
+<span class="normal"><a href="#__codelineno-10-39">39</a></span>
+<span class="normal"><a href="#__codelineno-10-40">40</a></span>
+<span class="normal"><a href="#__codelineno-10-41">41</a></span>
+<span class="normal"><a href="#__codelineno-10-42">42</a></span>
+<span class="normal"><a href="#__codelineno-10-43">43</a></span>
+<span class="normal"><a href="#__codelineno-10-44">44</a></span>
+<span class="normal"><a href="#__codelineno-10-45">45</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="n">Content</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span><span class="w"> </span><span class="n">text</span><span class="o">/</span><span class="n">plain</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="n">TMP</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">SERGET</span><span class="o">~</span><span class="mi">1</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Local</span><span class="err">\</span><span class="n">Temp</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="n">COMPUTERNAME</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GPORTPERS3</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="n">USERDOMAIN</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Gportpers3</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="n">VS100COMNTOOLS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">dotnet</span><span class="err">\</span><span class="n">Visual</span><span class="w"> </span><span class="n">Studio</span><span class="w"> </span><span class="mi">10</span><span class="err">\</span><span class="n">Common7</span><span class="err">\</span><span class="n">Tools</span><span class="err">\</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="n">VISUALSTUDIODIR</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Documents</span><span class="err">\</span><span class="n">Visual</span><span class="w"> </span><span class="n">Studio</span><span class="w"> </span><span class="mi">2010</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="n">PSMODULEPATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span><span class="err">\</span><span class="n">system32</span><span class="err">\</span><span class="n">WindowsPowerShell</span><span class="err">\</span><span class="n">v1</span><span class="mf">.0</span><span class="err">\</span><span class="n">Modules</span><span class="err">\</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="n">COMMONPROGRAMFILES</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="n">PROCESSOR_IDENTIFIER</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Intel64</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Model</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="n">Stepping</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">GenuineIntel</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="n">PROGRAMFILES</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="n">PROCESSOR_REVISION</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="n">a07</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="n">SYSTEMROOT</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a><span class="n">PATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">ActivePython</span><span class="err">\</span><span class="n">Python2</span><span class="mf">.7.2</span><span class="err">\</span><span class="p">;</span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">ActivePython</span><span class="err">\</span><span class="n">Python2</span><span class="mf">.7.2</span><span class="err">\</span><span class="n">Scripts</span><span class="p">;</span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="n">Files</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span><span class="err">\</span><span class="n">Microsoft</span><span class="w"> </span><span class="n">Shared</span><span class="err">\</span><span class="n">Windows</span><span class="w"> </span><span class="n">Live</span><span class="p">;...</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15"></a><span class="n">PROGRAMFILES</span><span class="p">(</span><span class="n">X86</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16"></a><span class="n">WINDOWS_TRACING_FLAGS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17"></a><span class="n">TEMP</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">SERGET</span><span class="o">~</span><span class="mi">1</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Local</span><span class="err">\</span><span class="n">Temp</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18"></a><span class="nf">COMMONPROGRAMFILES</span><span class="p">(</span><span class="n">X86</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19"></a><span class="n">PROCESSOR_ARCHITECTURE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">x86</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20"></a><span class="n">ALLUSERSPROFILE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">ProgramData</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21"></a><span class="n">LOCALAPPDATA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Local</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22"></a><span class="n">HOMEPATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23"></a><span class="n">PROGRAMW6432</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24"></a><span class="n">USERNAME</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25"></a><span class="n">LOGONSERVER</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">\\</span><span class="n">GPORTPERS3</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26"></a><span class="n">PROMPT</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">$P$G</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27"></a><span class="n">SESSIONNAME</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Console</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28"></a><span class="n">PROGRAMDATA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">ProgramData</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29"></a><span class="n">PATHEXT</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="na">COM</span><span class="p">;.</span><span class="na">EXE</span><span class="p">;.</span><span class="na">BAT</span><span class="p">;.</span><span class="na">CMD</span><span class="p">;.</span><span class="na">VBS</span><span class="p">;.</span><span class="na">VBE</span><span class="p">;.</span><span class="na">JS</span><span class="p">;.</span><span class="na">JSE</span><span class="p">;.</span><span class="na">WSF</span><span class="p">;.</span><span class="na">WSH</span><span class="p">;.</span><span class="na">MSC</span><span class="p">;.</span><span class="na">py</span><span class="p">;.</span><span class="na">pyw</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30"></a><span class="n">FP_NO_HOST_CHECK</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NO</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31"></a><span class="n">WINDIR</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32"></a><span class="n">PYTHON</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">python</span><span class="err">\</span><span class="n">python2</span><span class="mf">.7.2</span><span class="err">\</span><span class="n">python</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33"></a><span class="n">WINDOWS_TRACING_LOGFILE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">BVTBin</span><span class="err">\</span><span class="n">Tests</span><span class="err">\</span><span class="n">installpackage</span><span class="err">\</span><span class="n">csilogfile</span><span class="p">.</span><span class="na">log</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34"></a><span class="n">HOMEDRIVE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35"></a><span class="n">SYSTEMDRIVE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36"></a><span class="n">COMSPEC</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span><span class="err">\</span><span class="n">system32</span><span class="err">\</span><span class="n">cmd</span><span class="p">.</span><span class="na">exe</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37"></a><span class="n">NUMBER_OF_PROCESSORS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38"></a><span class="n">VBOX_INSTALL_PATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">systeme</span><span class="err">\</span><span class="n">Oracle</span><span class="err">\</span><span class="n">VirtualBox</span><span class="err">\</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39"></a><span class="n">APPDATA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Roaming</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40"></a><span class="n">PROCESSOR_LEVEL</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">6</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41"></a><span class="n">PROCESSOR_ARCHITEW6432</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AMD64</span>
+<a id="__codelineno-10-42" name="__codelineno-10-42"></a><span class="n">COMMONPROGRAMW6432</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="n">Files</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-43" name="__codelineno-10-43"></a><span class="n">OS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Windows_NT</span>
+<a id="__codelineno-10-44" name="__codelineno-10-44"></a><span class="n">PUBLIC</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Public</span>
+<a id="__codelineno-10-45" name="__codelineno-10-45"></a><span class="n">USERPROFILE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span>
+</code></pre></div></td></tr></table></div>
+<p>在网页浏览器中（此时执行的是 CGI 脚本），将得到以下结果：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028F000001D53BEB8E8A.png" width="458" height="328" style="display:inline-block; margin:4px;width:12.13cm;height:8.691cm;" class="odt-zoomable" data-zoom-src="images/100000000000028F000001D53BEB8E8A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>需要注意的是，根据执行环境的不同，生成的环境变量并不相同。</p>
+<p><span id="refheading383582423505" name="refheading383582423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1232">12.3.2. <span style="color: #4f81bd">预设客户端</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">程序（client_web_04）</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 常量</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_04.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 连接</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 发送请求</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET&quot;</span><span style="color:#008080">,</span> URL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 响应处理</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># 内容</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p><span id="refheading383602423505" name="refheading383602423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1233">12.3.3. <span style="color: #4f81bd">结果</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span>
+<span class="normal"><a href="#__codelineno-11-13">13</a></span>
+<span class="normal"><a href="#__codelineno-11-14">14</a></span>
+<span class="normal"><a href="#__codelineno-11-15">15</a></span>
+<span class="normal"><a href="#__codelineno-11-16">16</a></span>
+<span class="normal"><a href="#__codelineno-11-17">17</a></span>
+<span class="normal"><a href="#__codelineno-11-18">18</a></span>
+<span class="normal"><a href="#__codelineno-11-19">19</a></span>
+<span class="normal"><a href="#__codelineno-11-20">20</a></span>
+<span class="normal"><a href="#__codelineno-11-21">21</a></span>
+<span class="normal"><a href="#__codelineno-11-22">22</a></span>
+<span class="normal"><a href="#__codelineno-11-23">23</a></span>
+<span class="normal"><a href="#__codelineno-11-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>SERVER_SOFTWARE : Apache/2.2.17 (Win32) PHP/5.3.5
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>SCRIPT_NAME : /cgi-bin/web_04.py
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>SERVER_SIGNATURE :
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>REQUEST_METHOD : GET
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>SERVER_PROTOCOL : HTTP/1.1
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>QUERY_STRING :
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a>SYSTEMROOT : C:\Windows
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a>SERVER_NAME : localhost
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a>REMOTE_ADDR : 127.0.0.1
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>SERVER_PORT : 80
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>SERVER_ADDR : 127.0.0.1
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a>DOCUMENT_ROOT : D:/Programs/sgbd/wamp/www/
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a>COMSPEC : C:\Windows\system32\cmd.exe
+<a id="__codelineno-11-14" name="__codelineno-11-14"></a>SCRIPT_FILENAME : D:/Programs/sgbd/wamp/bin/apache/Apache2.2.17/cgi-bin/web_04.py
+<a id="__codelineno-11-15" name="__codelineno-11-15"></a>SERVER_ADMIN : admin@localhost
+<a id="__codelineno-11-16" name="__codelineno-11-16"></a>PATH : D:\Programs\ActivePython\Python2.7.2\;D:\Programs\ActivePython\Python2.7.
+<a id="__codelineno-11-17" name="__codelineno-11-17"></a>2\Scripts;C:\Program Files\Common Files\Microsoft Shared\Windows Live;...
+<a id="__codelineno-11-18" name="__codelineno-11-18"></a>HTTP_HOST : localhost
+<a id="__codelineno-11-19" name="__codelineno-11-19"></a>PATHEXT : .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.py;.pyw
+<a id="__codelineno-11-20" name="__codelineno-11-20"></a>REQUEST_URI : /cgi-bin/web_04.py
+<a id="__codelineno-11-21" name="__codelineno-11-21"></a>WINDIR : C:\Windows
+<a id="__codelineno-11-22" name="__codelineno-11-22"></a>GATEWAY_INTERFACE : CGI/1.1
+<a id="__codelineno-11-23" name="__codelineno-11-23"></a>REMOTE_PORT : 58468
+<a id="__codelineno-11-24" name="__codelineno-11-24"></a>HTTP_ACCEPT_ENCODING : identity
+</code></pre></div></td></tr></table></div>
+<p>需要注意的是，编程客户端收到的响应与网页浏览器并不完全相同。这是因为浏览器向Web服务器发送了信息，而Web服务器利用这些信息生成响应。在此，编程客户端并未发送任何关于自身的信息。</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        本教程由 <strong>Serge Tahé</strong> 编写，根据
+<em>知识共享 署名-非商业性使用-
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
